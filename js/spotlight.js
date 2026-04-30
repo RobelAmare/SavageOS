@@ -15,6 +15,8 @@ const SEARCH_INDEX = [
   { label: 'Settings', type: 'App', action: 'settings', icon: '⚙️' },
   { label: 'Links / Safari', type: 'App', action: 'safari', icon: '🌐' },
   { label: 'Snake Game', type: 'App', action: 'snake', icon: '🐍' },
+  { label: 'Memory Match', type: 'App', action: 'memory', icon: '🃏' },
+  { label: '2048', type: 'App', action: 'game2048', icon: '🧩' },
   { label: 'Skills — Python, TypeScript, React', type: 'Info', action: 'terminal:skills', icon: '🧠' },
   { label: 'Contact — Email, Phone, GitHub', type: 'Info', action: 'terminal:contact', icon: '📱' },
   { label: 'Resume / CV', type: 'File', action: 'resume', icon: '📎' },

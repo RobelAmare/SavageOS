@@ -109,8 +109,8 @@
 
 /* SVG icons inside tiles */
 .dock-icon svg {
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
   display: block;
   flex-shrink: 0;
 }

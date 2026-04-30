@@ -677,3 +677,300 @@
   background: var(--accent-light);
   transform: scale(1.04);
 }
+
+/* ══════ MEMORY MATCH ══════ */
+.memory-app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #0D0A1A;
+  padding: 16px;
+  gap: 12px;
+  position: relative;
+}
+
+.memory-hud {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.memory-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  padding: 6px 14px;
+  min-width: 58px;
+}
+
+.memory-stat-val {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #C4956A;
+  line-height: 1;
+}
+
+.memory-stat-label {
+  font-size: 0.65rem;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 2px;
+}
+
+.memory-restart {
+  margin-left: auto;
+  padding: 7px 16px;
+  background: rgba(196,149,106,0.15);
+  border: 1px solid rgba(196,149,106,0.3);
+  border-radius: 20px;
+  color: #C4956A;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.memory-restart:hover { background: rgba(196,149,106,0.25); }
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  flex: 1;
+}
+
+.memory-card {
+  aspect-ratio: 1;
+  perspective: 600px;
+  cursor: pointer;
+}
+
+.memory-card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+  border-radius: 10px;
+}
+
+.memory-card.flipped .memory-card-inner,
+.memory-card.matched .memory-card-inner {
+  transform: rotateY(180deg);
+}
+
+.memory-card-front,
+.memory-card-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.memory-card-front {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.2);
+  font-weight: 700;
+}
+
+.memory-card-back {
+  background: rgba(196,149,106,0.12);
+  border: 1px solid rgba(196,149,106,0.25);
+  font-size: 1.4rem;
+  transform: rotateY(180deg);
+}
+
+.memory-card.matched .memory-card-back {
+  background: rgba(40,200,64,0.15);
+  border-color: rgba(40,200,64,0.35);
+}
+
+.memory-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(13,10,26,0.88);
+  backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: inherit;
+  z-index: 10;
+}
+
+.memory-win-title { font-size: 1.8rem; font-weight: 800; color: #C4956A; }
+.memory-win-sub { font-size: 0.9rem; color: var(--text-secondary); }
+
+/* ══════ 2048 ══════ */
+.g2048-app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  background: #1A1200;
+  padding: 16px 16px 12px;
+  gap: 8px;
+  position: relative;
+  font-family: var(--font-body);
+}
+
+.g2048-hud {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+}
+
+.g2048-brand {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #F59E0B;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.g2048-scores {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.g2048-score-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255,255,255,0.06);
+  border-radius: 8px;
+  padding: 5px 14px;
+  min-width: 56px;
+}
+
+.g2048-score-val {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #F59E0B;
+  line-height: 1;
+}
+
+.g2048-score-label {
+  font-size: 0.6rem;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 2px;
+}
+
+.g2048-new {
+  padding: 7px 14px;
+  background: #F59E0B;
+  color: #1A1200;
+  font-weight: 700;
+  font-size: 0.8rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.15s;
+}
+.g2048-new:hover { opacity: 0.85; transform: scale(1.03); }
+
+.g2048-hint {
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+  width: 100%;
+  text-align: center;
+}
+
+.g2048-board {
+  position: relative;
+  width: min(360px, 100%);
+  aspect-ratio: 1;
+  background: #3D2C00;
+  border-radius: 10px;
+  padding: 8px;
+}
+
+.g2048-grid-bg {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+}
+
+.g2048-cell {
+  background: rgba(0,0,0,0.25);
+  border-radius: 6px;
+}
+
+.g2048-tiles {
+  position: absolute;
+  inset: 8px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.g2048-tile {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 1.3rem;
+  transition: all 0.12s ease;
+  animation: tileAppear 0.15s var(--ease-spring);
+
+  /* Position via CSS custom properties set in JS */
+  width: calc((100% - 24px) / 4);
+  height: calc((100% - 24px) / 4);
+  top: calc(var(--r) * (100% + 8px) / 4);
+  left: calc(var(--c) * (100% + 8px) / 4);
+}
+
+@keyframes tileAppear {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.g2048-tile-2    { background: #EDE0C8; color: #776E65; }
+.g2048-tile-4    { background: #EDE0C8; color: #776E65; }
+.g2048-tile-8    { background: #F2B179; color: #fff; }
+.g2048-tile-16   { background: #F59563; color: #fff; }
+.g2048-tile-32   { background: #F67C5F; color: #fff; }
+.g2048-tile-64   { background: #F65E3B; color: #fff; }
+.g2048-tile-128  { background: #EDCF72; color: #fff; font-size: 1.1rem; }
+.g2048-tile-256  { background: #EDCC61; color: #fff; font-size: 1.1rem; }
+.g2048-tile-512  { background: #EDC850; color: #fff; font-size: 1.1rem; }
+.g2048-tile-1024 { background: #EDC53F; color: #fff; font-size: 0.95rem; }
+.g2048-tile-2048 { background: #EDC22E; color: #fff; font-size: 0.95rem; box-shadow: 0 0 24px rgba(237,194,46,0.6); }
+
+.g2048-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(26,18,0,0.85);
+  backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border-radius: 10px;
+  z-index: 10;
+}
+
+.g2048-overlay-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #F59E0B;
+}

@@ -15,6 +15,8 @@ import { safariApp } from './apps/safari.js';
 import { settingsApp } from './apps/settings.js';
 import { welcomeApp } from './apps/welcome.js';
 import { snakeApp } from './apps/snake.js';
+import { memoryApp } from './apps/memory.js';
+import { game2048App } from './apps/game2048.js';
 
 /* ── App Registry ── */
 const apps = {
@@ -26,6 +28,8 @@ const apps = {
   settings: settingsApp,
   welcome:  welcomeApp,
   snake:    snakeApp,
+  memory:   memoryApp,
+  game2048: game2048App,
 };
 
 /* ── Global State ── */

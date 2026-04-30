@@ -53,29 +53,32 @@
 
 /* ── Maximize/Restore ── */
 .window.maximized {
-  top: calc(var(--menubar-height) + 4px) !important;
-  left: 4px !important;
-  width: calc(100vw - 8px) !important;
-  height: calc(100vh - var(--menubar-height) - var(--dock-height) - 16px) !important;
-  border-radius: var(--radius-md);
-  transition: all 0.3s var(--ease-out);
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 0;
+  transition: top 0.3s var(--ease-out),
+              left 0.3s var(--ease-out),
+              width 0.3s var(--ease-out),
+              height 0.3s var(--ease-out);
 }
 
 /* ── Snapped ── */
 .window.snapped-left {
-  top: calc(var(--menubar-height) + 4px) !important;
-  left: 4px !important;
-  width: calc(50vw - 6px) !important;
-  height: calc(100vh - var(--menubar-height) - var(--dock-height) - 16px) !important;
-  border-radius: var(--radius-md);
+  top: 0 !important;
+  left: 0 !important;
+  width: 50% !important;
+  height: 100% !important;
+  border-radius: 0;
 }
 
 .window.snapped-right {
-  top: calc(var(--menubar-height) + 4px) !important;
-  left: calc(50vw + 2px) !important;
-  width: calc(50vw - 6px) !important;
-  height: calc(100vh - var(--menubar-height) - var(--dock-height) - 16px) !important;
-  border-radius: var(--radius-md);
+  top: 0 !important;
+  left: 50% !important;
+  width: 50% !important;
+  height: 100% !important;
+  border-radius: 0;
 }
 
 /* ── Title Bar ── */
