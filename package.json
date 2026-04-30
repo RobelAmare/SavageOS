@@ -1,0 +1,14 @@
+{
+  "name": "savage-chiwawa-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Portfolio site for Robel Amare — Software Developer & System Designer",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.3.0"
+  }
+}

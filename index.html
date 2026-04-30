@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SavageOS — Robel Amare</title>
+  <meta name="description" content="Portfolio of Robel Amare — explore an interactive desktop OS experience."/>
+  <meta property="og:title" content="SavageOS — Robel Amare"/>
+  <meta property="og:description" content="Software Developer & System Designer. Explore the portfolio OS."/>
+  <meta property="og:type" content="website"/>
+  <link rel="icon" type="image/png" href="./assets/images/logo.png"/>
+  <link rel="stylesheet" href="./css/tokens.css"/>
+  <link rel="stylesheet" href="./css/base.css"/>
+  <link rel="stylesheet" href="./css/os.css"/>
+  <link rel="stylesheet" href="./css/dock.css"/>
+  <link rel="stylesheet" href="./css/window.css"/>
+  <link rel="stylesheet" href="./css/apps.css"/>
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <a href="#desktop-content" class="skip-link">Skip to content</a>
+
+  <!-- ═══ BOOT SCREEN ═══ -->
+  <div class="boot-screen" id="boot-screen">
+    <img src="./assets/images/logo.png" alt="SavageOS" class="boot-logo"/>
+    <span class="boot-text">SavageOS</span>
+    <div class="boot-progress">
+      <div class="boot-progress-bar"></div>
+    </div>
+  </div>
+
+  <!-- ═══ MOBILE GATE ═══ -->
+  <div class="mobile-gate" id="mobile-gate">
+    <img src="./assets/images/logo.png" alt="SavageOS" class="mobile-gate-logo"/>
+    <h1 class="mobile-gate-title">SavageOS</h1>
+    <p class="mobile-gate-desc">This experience is designed for desktop displays. For the full interactive portfolio, please visit on a device with a screen width of at least 768 pixels.</p>
+    <div class="mobile-gate-badge">
+      <span>🖥</span> Desktop Required
+    </div>
+  </div>
+
+  <!-- ═══ MENU BAR ═══ -->
+  <nav class="menubar" id="menubar" aria-label="System menu bar">
+    <div class="menubar-left">
+      <img src="./assets/images/logo.png" alt="SavageOS menu" class="menubar-logo" id="menubar-logo"/>
+      <span class="menubar-app-name" id="menubar-app-name">Finder</span>
+      <div class="menubar-menus">
+        <span class="menubar-menu-item">File</span>
+        <span class="menubar-menu-item">Edit</span>
+        <span class="menubar-menu-item">View</span>
+      </div>
+    </div>
+    <div class="menubar-right">
+      <svg class="menubar-icon" id="spotlight-trigger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Search"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <span class="menubar-clock" id="menubar-clock"></span>
+    </div>
+  </nav>
+
+  <!-- ═══ DESKTOP ═══ -->
+  <div class="desktop" id="desktop">
+    <div class="desktop-wallpaper" id="desktop-wallpaper"></div>
+    <div class="desktop-content" id="desktop-content">
+      <!-- Desktop icons -->
+      <div class="desktop-icons" id="desktop-icons">
+        <div class="desktop-icon" data-app="finder" tabindex="0" role="button" aria-label="Open Projects">
+          <div class="desktop-icon-img">📁</div>
+          <span class="desktop-icon-label">Projects</span>
+        </div>
+        <div class="desktop-icon" data-app="about" tabindex="0" role="button" aria-label="Open About">
+          <div class="desktop-icon-img">📄</div>
+          <span class="desktop-icon-label">README.md</span>
+        </div>
+        <div class="desktop-icon" data-app="terminal" tabindex="0" role="button" aria-label="Open Terminal">
+          <div class="desktop-icon-img">💻</div>
+          <span class="desktop-icon-label">Terminal</span>
+        </div>
+      </div>
+      <!-- Windows render here dynamically -->
+    </div>
+  </div>
+
+  <!-- ═══ DOCK ═══ -->
+  <div class="dock boot-hidden" id="dock" role="toolbar" aria-label="Application dock">
+    <div class="dock-item" data-app="finder" tabindex="0" role="button" aria-label="Finder">
+      <span class="dock-tooltip">Finder</span>
+      <div class="dock-icon">📁</div>
+      <div class="dock-indicator"></div>
+    </div>
+    <div class="dock-item" data-app="about" tabindex="0" role="button" aria-label="About">
+      <span class="dock-tooltip">About</span>
+      <div class="dock-icon">🏠</div>
+      <div class="dock-indicator"></div>
+    </div>
+    <div class="dock-item" data-app="terminal" tabindex="0" role="button" aria-label="Terminal">
+      <span class="dock-tooltip">Terminal</span>
+      <div class="dock-icon">💻</div>
+      <div class="dock-indicator"></div>
+    </div>
+    <div class="dock-item" data-app="mail" tabindex="0" role="button" aria-label="Mail">
+      <span class="dock-tooltip">Mail</span>
+      <div class="dock-icon">📧</div>
+      <div class="dock-indicator"></div>
+    </div>
+    <div class="dock-separator"></div>
+    <div class="dock-item" data-app="safari" tabindex="0" role="button" aria-label="Safari">
+      <span class="dock-tooltip">Links</span>
+      <div class="dock-icon">🌐</div>
+      <div class="dock-indicator"></div>
+    </div>
+    <div class="dock-item" data-app="settings" tabindex="0" role="button" aria-label="Settings">
+      <span class="dock-tooltip">Settings</span>
+      <div class="dock-icon">⚙️</div>
+      <div class="dock-indicator"></div>
+    </div>
+  </div>
+
+  <!-- ═══ CONTEXT MENU ═══ -->
+  <div class="context-menu" id="context-menu" role="menu">
+    <div class="context-menu-item" data-action="about-os" role="menuitem">About SavageOS</div>
+    <div class="context-menu-divider"></div>
+    <div class="context-menu-item" data-action="change-wallpaper" role="menuitem">Change Wallpaper</div>
+    <div class="context-menu-item" data-action="toggle-theme" role="menuitem">Toggle Dark/Light</div>
+  </div>
+
+  <!-- ═══ SNAP PREVIEW ═══ -->
+  <div class="snap-preview" id="snap-preview"></div>
+</body>
+</html>

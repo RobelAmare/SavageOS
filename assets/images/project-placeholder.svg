@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" fill="#1A1A24"/>
+  <!-- Grid pattern -->
+  <g stroke="#C4956A" stroke-opacity="0.05" stroke-width="1">
+    <line x1="0" y1="80" x2="640" y2="80"/>
+    <line x1="0" y1="160" x2="640" y2="160"/>
+    <line x1="0" y1="240" x2="640" y2="240"/>
+    <line x1="0" y1="320" x2="640" y2="320"/>
+    <line x1="128" y1="0" x2="128" y2="400"/>
+    <line x1="256" y1="0" x2="256" y2="400"/>
+    <line x1="384" y1="0" x2="384" y2="400"/>
+    <line x1="512" y1="0" x2="512" y2="400"/>
+  </g>
+  <!-- Center icon -->
+  <g transform="translate(280, 160)" stroke="#C4956A" stroke-opacity="0.2" stroke-width="1.5" fill="none">
+    <rect x="0" y="0" width="80" height="80" rx="8"/>
+    <path d="M20 55 L40 25 L60 55" stroke-linejoin="round"/>
+    <circle cx="40" cy="35" r="4"/>
+  </g>
+  <!-- Text -->
+  <text x="320" y="280" text-anchor="middle" fill="#5C5952" font-family="Inter, sans-serif" font-size="12" letter-spacing="2">SCREENSHOT COMING SOON</text>
+</svg>

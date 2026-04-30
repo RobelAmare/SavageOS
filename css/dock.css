@@ -1,0 +1,124 @@
+/* ============================================
+   DOCK — Bottom app launcher
+   ============================================ */
+
+.dock {
+  position: fixed;
+  bottom: var(--space-3);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  background: var(--dock-bg);
+  backdrop-filter: blur(var(--dock-blur));
+  -webkit-backdrop-filter: blur(var(--dock-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  z-index: var(--z-dock);
+  transition: transform 0.4s var(--ease-out);
+}
+
+.dock.boot-hidden {
+  transform: translateX(-50%) translateY(100px);
+}
+
+.dock-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-spring);
+  position: relative;
+}
+
+.dock-icon {
+  width: var(--dock-icon-size);
+  height: var(--dock-icon-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.2s var(--ease-spring);
+  position: relative;
+  overflow: hidden;
+}
+
+.dock-icon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--glass-highlight) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.dock-item:hover .dock-icon {
+  border-color: var(--border-visible);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+/* ── Active indicator dot ── */
+.dock-indicator {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  opacity: 0;
+  transition: opacity var(--duration-fast);
+}
+
+.dock-item.active .dock-indicator {
+  opacity: 1;
+}
+
+/* ── Tooltip ── */
+.dock-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) scale(0.9);
+  padding: var(--space-1) var(--space-3);
+  background: var(--glass-bg-solid);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xxs);
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.dock-item:hover .dock-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+/* ── Bounce animation on click ── */
+.dock-item.bouncing .dock-icon {
+  animation: dockBounce 0.5s var(--ease-spring);
+}
+
+@keyframes dockBounce {
+  0%   { transform: translateY(0); }
+  30%  { transform: translateY(-16px); }
+  50%  { transform: translateY(-4px); }
+  70%  { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+/* ── Dock separator ── */
+.dock-separator {
+  width: 1px;
+  height: 36px;
+  background: var(--glass-border);
+  margin: 0 var(--space-1);
+  align-self: center;
+}

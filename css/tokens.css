@@ -1,0 +1,138 @@
+/* ============================================
+   DESIGN TOKENS — SavageOS
+   Dark engineering palette + Liquid Glass
+   ============================================ */
+
+:root {
+  /* ── Backgrounds ── */
+  --bg-primary:      #0A0A0F;
+  --bg-secondary:    #111118;
+  --bg-tertiary:     #1A1A24;
+  --bg-elevated:     #22222E;
+
+  /* ── Accent — warm bronze from logo ── */
+  --accent-primary:  #C4956A;
+  --accent-light:    #D4A87A;
+  --accent-muted:    #8B6B4A;
+  --accent-glow:     rgba(196, 149, 106, 0.15);
+  --accent-glow-strong: rgba(196, 149, 106, 0.25);
+
+  /* ── Text ── */
+  --text-primary:    #F0EDE8;
+  --text-secondary:  #9B978F;
+  --text-tertiary:   #5C5952;
+
+  /* ── Borders ── */
+  --border-subtle:   rgba(196, 149, 106, 0.08);
+  --border-visible:  rgba(196, 149, 106, 0.15);
+  --border-active:   rgba(196, 149, 106, 0.30);
+
+  /* ── Liquid Glass ── */
+  --glass-bg:        rgba(17, 17, 24, 0.65);
+  --glass-bg-solid:  rgba(17, 17, 24, 0.85);
+  --glass-border:    rgba(196, 149, 106, 0.10);
+  --glass-highlight: rgba(255, 255, 255, 0.04);
+  --glass-blur:      20px;
+
+  /* ── Dock ── */
+  --dock-bg:         rgba(17, 17, 24, 0.50);
+  --dock-blur:       24px;
+  --dock-height:     72px;
+  --dock-icon-size:  48px;
+
+  /* ── Menu Bar ── */
+  --menubar-height:  32px;
+  --menubar-bg:      rgba(17, 17, 24, 0.60);
+
+  /* ── Window ── */
+  --window-bg:       rgba(17, 17, 24, 0.88);
+  --window-titlebar: rgba(26, 26, 36, 0.90);
+  --window-active-border: rgba(196, 149, 106, 0.18);
+  --window-inactive-border: rgba(196, 149, 106, 0.06);
+  --window-shadow:   0 16px 60px rgba(0, 0, 0, 0.5), 0 4px 16px rgba(0, 0, 0, 0.3);
+  --window-shadow-active: 0 24px 80px rgba(0, 0, 0, 0.6), 0 8px 24px rgba(0, 0, 0, 0.4);
+  --window-radius:   12px;
+  --titlebar-height: 38px;
+
+  /* ── Typography ── */
+  --font-display:    'Outfit', sans-serif;
+  --font-body:       'Inter', sans-serif;
+  --font-mono:       'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+
+  --text-hero:       clamp(3rem, 8vw, 6rem);
+  --text-h1:         clamp(2.25rem, 5vw, 3.5rem);
+  --text-h2:         clamp(1.5rem, 3vw, 2rem);
+  --text-h3:         clamp(1.125rem, 2vw, 1.375rem);
+  --text-body:       0.875rem;
+  --text-body-lg:    1rem;
+  --text-small:      0.8125rem;
+  --text-xs:         0.75rem;
+  --text-xxs:        0.6875rem;
+
+  --leading-tight:   1.2;
+  --leading-normal:  1.5;
+  --leading-loose:   1.7;
+
+  --tracking-wide:   0.12em;
+  --tracking-wider:  0.2em;
+
+  /* ── Spacing ── */
+  --space-1:   0.25rem;
+  --space-2:   0.5rem;
+  --space-3:   0.75rem;
+  --space-4:   1rem;
+  --space-5:   1.25rem;
+  --space-6:   1.5rem;
+  --space-8:   2rem;
+  --space-10:  2.5rem;
+  --space-12:  3rem;
+  --space-16:  4rem;
+
+  /* ── Radii ── */
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   16px;
+  --radius-xl:   20px;
+  --radius-pill:  999px;
+
+  /* ── Transitions ── */
+  --ease-out:        cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth:     cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring:     cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast:   150ms;
+  --duration-normal: 250ms;
+  --duration-slow:   400ms;
+
+  /* ── Z-index scale ── */
+  --z-desktop:   1;
+  --z-window:    100;
+  --z-dock:      900;
+  --z-menubar:   950;
+  --z-spotlight: 1000;
+  --z-context:   1100;
+  --z-boot:      2000;
+  --z-mobile:    3000;
+
+  /* ── Traffic light buttons ── */
+  --btn-close:     #FF5F57;
+  --btn-minimize:  #FEBC2E;
+  --btn-maximize:  #28C840;
+}
+
+/* ── Light mode overrides (toggled via Settings) ── */
+[data-theme="light"] {
+  --bg-primary:      #F5F3EF;
+  --bg-secondary:    #EDEAE4;
+  --bg-tertiary:     #E0DDD6;
+  --bg-elevated:     #D5D2CB;
+  --text-primary:    #1A1A24;
+  --text-secondary:  #5C5952;
+  --text-tertiary:   #9B978F;
+  --glass-bg:        rgba(245, 243, 239, 0.70);
+  --glass-bg-solid:  rgba(245, 243, 239, 0.90);
+  --menubar-bg:      rgba(245, 243, 239, 0.65);
+  --dock-bg:         rgba(245, 243, 239, 0.55);
+  --window-bg:       rgba(245, 243, 239, 0.92);
+  --window-titlebar: rgba(237, 234, 228, 0.95);
+  --window-shadow:   0 16px 60px rgba(0, 0, 0, 0.12), 0 4px 16px rgba(0, 0, 0, 0.08);
+}

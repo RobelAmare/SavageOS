@@ -1,0 +1,137 @@
+/* ============================================
+   ANIMATIONS — Scroll Reveals, Keyframes
+   ============================================ */
+
+/* ── Scroll reveal base ── */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transition: opacity var(--duration-slow) var(--ease-out),
+                transform var(--duration-slow) var(--ease-out);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none !important;
+  }
+
+  .reveal-fade-up {
+    transform: translateY(30px);
+  }
+
+  .reveal-fade-left {
+    transform: translateX(-40px);
+  }
+
+  .reveal-fade-right {
+    transform: translateX(40px);
+  }
+
+  .reveal-scale {
+    transform: scale(0.95);
+  }
+
+  /* Stagger children */
+  .reveal-stagger > .reveal:nth-child(1) { transition-delay: 0ms; }
+  .reveal-stagger > .reveal:nth-child(2) { transition-delay: 80ms; }
+  .reveal-stagger > .reveal:nth-child(3) { transition-delay: 160ms; }
+  .reveal-stagger > .reveal:nth-child(4) { transition-delay: 240ms; }
+  .reveal-stagger > .reveal:nth-child(5) { transition-delay: 320ms; }
+  .reveal-stagger > .reveal:nth-child(6) { transition-delay: 400ms; }
+  .reveal-stagger > .reveal:nth-child(7) { transition-delay: 480ms; }
+  .reveal-stagger > .reveal:nth-child(8) { transition-delay: 560ms; }
+  .reveal-stagger > .reveal:nth-child(9) { transition-delay: 640ms; }
+  .reveal-stagger > .reveal:nth-child(10) { transition-delay: 720ms; }
+
+  /* ── Hero entrance sequence ── */
+  .hero-enter .hero-label {
+    opacity: 0;
+    transform: translateX(-20px);
+    animation: heroSlideIn 0.6s var(--ease-out) 0.2s forwards;
+  }
+
+  .hero-enter .hero-title {
+    opacity: 0;
+    clip-path: inset(100% 0 0 0);
+    animation: heroReveal 0.8s var(--ease-out) 0.4s forwards;
+  }
+
+  .hero-enter .hero-subtitle {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: heroFadeUp 0.6s var(--ease-out) 0.8s forwards;
+  }
+
+  .hero-enter .hero-actions {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: heroFadeUp 0.6s var(--ease-out) 1.0s forwards;
+  }
+
+  .hero-enter .hero-scroll-indicator {
+    opacity: 0;
+    animation: heroFadeUp 0.6s var(--ease-out) 1.5s forwards;
+  }
+
+  @keyframes heroSlideIn {
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes heroReveal {
+    to {
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes heroFadeUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* ── Chip cascade ── */
+  .chip-cascade .chip {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+  }
+
+  .chip-cascade.visible .chip:nth-child(1) { transition-delay: 0ms; opacity: 1; transform: none; }
+  .chip-cascade.visible .chip:nth-child(2) { transition-delay: 40ms; opacity: 1; transform: none; }
+  .chip-cascade.visible .chip:nth-child(3) { transition-delay: 80ms; opacity: 1; transform: none; }
+  .chip-cascade.visible .chip:nth-child(4) { transition-delay: 120ms; opacity: 1; transform: none; }
+  .chip-cascade.visible .chip:nth-child(5) { transition-delay: 160ms; opacity: 1; transform: none; }
+  .chip-cascade.visible .chip:nth-child(6) { transition-delay: 200ms; opacity: 1; transform: none; }
+  .chip-cascade.visible .chip:nth-child(7) { transition-delay: 240ms; opacity: 1; transform: none; }
+  .chip-cascade.visible .chip:nth-child(8) { transition-delay: 280ms; opacity: 1; transform: none; }
+  .chip-cascade.visible .chip:nth-child(9) { transition-delay: 320ms; opacity: 1; transform: none; }
+}
+
+/* ── Fallback for reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero-enter .hero-label,
+  .hero-enter .hero-title,
+  .hero-enter .hero-subtitle,
+  .hero-enter .hero-actions,
+  .hero-enter .hero-scroll-indicator {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    animation: none !important;
+  }
+
+  .chip-cascade .chip {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
