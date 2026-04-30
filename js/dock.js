@@ -19,17 +19,26 @@ export function initDock(OS) {
       setTimeout(() => { debounce = false; }, 300);
 
       const appId = item.dataset.app;
+      const existing = OS.windowManager?.findByApp(appId);
+
       // Bounce animation
       item.classList.add('bouncing');
       setTimeout(() => item.classList.remove('bouncing'), 500);
 
-      // Check if minimized — restore
-      const existing = OS.windowManager?.findByApp(appId);
-      if (existing && existing.isMinimized) {
-        OS.windowManager.restore(existing.id);
+      if (existing) {
+        if (existing.isMinimized) {
+          // Restore minimized window
+          OS.windowManager.restore(existing.id);
+        } else {
+          // Window is open & visible — minimize it (toggle off)
+          OS.windowManager.minimize(existing.id);
+          item.classList.remove('active');
+          item.classList.add('active'); // keep dot, just minimize
+        }
         return;
       }
 
+      // Not open at all — launch it
       OS.openApp(appId);
     });
 

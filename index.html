@@ -9,6 +9,10 @@
   <meta property="og:description" content="Software Developer & System Designer. Explore the portfolio OS."/>
   <meta property="og:type" content="website"/>
   <link rel="icon" type="image/png" href="./assets/images/logo.png"/>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"/>
   <link rel="stylesheet" href="./css/tokens.css"/>
   <link rel="stylesheet" href="./css/base.css"/>
   <link rel="stylesheet" href="./css/os.css"/>
@@ -62,18 +66,56 @@
     <div class="desktop-content" id="desktop-content">
       <!-- Desktop icons -->
       <div class="desktop-icons" id="desktop-icons">
+
+        <!-- Projects / Finder -->
         <div class="desktop-icon" data-app="finder" tabindex="0" role="button" aria-label="Open Projects">
-          <div class="desktop-icon-img">📁</div>
+          <div class="desktop-icon-img">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="16" width="56" height="38" rx="6" fill="#F5A623" opacity="0.9"/>
+              <path d="M2 22 Q2 16 8 16 L22 16 L27 22 L58 22 L58 54 Q58 54 52 54 L8 54 Q2 54 2 48 Z" fill="#FBCB5C"/>
+              <rect x="2" y="22" width="56" height="32" rx="4" fill="#F7BA33"/>
+            </svg>
+          </div>
           <span class="desktop-icon-label">Projects</span>
         </div>
+
+        <!-- README.md / About -->
         <div class="desktop-icon" data-app="about" tabindex="0" role="button" aria-label="Open About">
-          <div class="desktop-icon-img">📄</div>
+          <div class="desktop-icon-img">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="4" width="38" height="48" rx="5" fill="white"/>
+              <rect x="8" y="4" width="38" height="48" rx="5" fill="url(#docgrad)" opacity="0.08"/>
+              <line x1="16" y1="22" x2="44" y2="22" stroke="#B0B8C8" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="16" y1="30" x2="44" y2="30" stroke="#B0B8C8" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="16" y1="38" x2="34" y2="38" stroke="#B0B8C8" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- dog-ear top right -->
+              <path d="M38 4 L46 12 L38 12 Z" fill="#C4D0E0"/>
+              <defs><linearGradient id="docgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A90D9"/><stop offset="1" stop-color="#1A5FAA"/></linearGradient></defs>
+              <!-- star badge -->
+              <circle cx="44" cy="16" r="10" fill="#3478F6"/>
+              <polygon points="44,9 45.5,13.5 50,13.5 46.5,16.5 47.8,21 44,18.5 40.2,21 41.5,16.5 38,13.5 42.5,13.5" fill="white"/>
+            </svg>
+          </div>
           <span class="desktop-icon-label">README.md</span>
         </div>
+
+        <!-- Terminal -->
         <div class="desktop-icon" data-app="terminal" tabindex="0" role="button" aria-label="Open Terminal">
-          <div class="desktop-icon-img">💻</div>
+          <div class="desktop-icon-img">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="60" height="60" rx="14" fill="#1C1C28"/>
+              <rect width="60" height="14" rx="0" fill="#2A2A3A"/>
+              <rect width="60" height="14" rx="14" fill="#2A2A3A"/>
+              <circle cx="11" cy="7" r="3.5" fill="#FF5F57"/>
+              <circle cx="22" cy="7" r="3.5" fill="#FEBC2E"/>
+              <circle cx="33" cy="7" r="3.5" fill="#28C840"/>
+              <polyline points="12,28 24,36 12,44" stroke="#C4956A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="28" y1="44" x2="50" y2="44" stroke="#C4956A" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
           <span class="desktop-icon-label">Terminal</span>
         </div>
+
       </div>
       <!-- Windows render here dynamically -->
     </div>
@@ -81,37 +123,94 @@
 
   <!-- ═══ DOCK ═══ -->
   <div class="dock boot-hidden" id="dock" role="toolbar" aria-label="Application dock">
+
+    <!-- Finder -->
     <div class="dock-item" data-app="finder" tabindex="0" role="button" aria-label="Finder">
       <span class="dock-tooltip">Finder</span>
-      <div class="dock-icon">📁</div>
+      <div class="dock-icon">
+        <!-- macOS-style two-tone folder -->
+        <svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="8" width="28" height="19" rx="3" fill="#F5A623" opacity="0.9"/>
+          <path d="M1 11 Q1 8 4 8 L11 8 L13.5 11 L29 11 Q29 11 29 11 L29 27 Q29 27 26 27 L4 27 Q1 27 1 24 Z" fill="#FBCB5C"/>
+          <rect x="1" y="11" width="28" height="16" rx="2" fill="#F7BA33"/>
+        </svg>
+      </div>
       <div class="dock-indicator"></div>
     </div>
+
+    <!-- About -->
     <div class="dock-item" data-app="about" tabindex="0" role="button" aria-label="About">
       <span class="dock-tooltip">About</span>
-      <div class="dock-icon">🏠</div>
+      <div class="dock-icon">
+        <!-- Person silhouette -->
+        <svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="30" height="30" rx="7" fill="#30A0E0"/>
+          <circle cx="15" cy="11" r="5" fill="white" opacity="0.95"/>
+          <path d="M4 26 C4 20 8 17 15 17 C22 17 26 20 26 26" fill="white" opacity="0.95"/>
+        </svg>
+      </div>
       <div class="dock-indicator"></div>
     </div>
+
+    <!-- Terminal -->
     <div class="dock-item" data-app="terminal" tabindex="0" role="button" aria-label="Terminal">
       <span class="dock-tooltip">Terminal</span>
-      <div class="dock-icon">💻</div>
+      <div class="dock-icon">
+        <!-- >_ prompt -->
+        <svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="30" height="30" rx="7" fill="#1C1C28"/>
+          <polyline points="6,11 12,15 6,19" stroke="#C4956A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="14" y1="19" x2="24" y2="19" stroke="#C4956A" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
       <div class="dock-indicator"></div>
     </div>
+
+    <!-- Mail -->
     <div class="dock-item" data-app="mail" tabindex="0" role="button" aria-label="Mail">
       <span class="dock-tooltip">Mail</span>
-      <div class="dock-icon">📧</div>
+      <div class="dock-icon">
+        <!-- Envelope -->
+        <svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="30" height="30" rx="7" fill="#3478F6"/>
+          <rect x="4" y="8" width="22" height="15" rx="2" fill="white" opacity="0.95"/>
+          <polyline points="4,9 15,17 26,9" stroke="#3478F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
       <div class="dock-indicator"></div>
     </div>
+
     <div class="dock-separator"></div>
-    <div class="dock-item" data-app="safari" tabindex="0" role="button" aria-label="Safari">
+
+    <!-- Safari / Links -->
+    <div class="dock-item" data-app="safari" tabindex="0" role="button" aria-label="Links">
       <span class="dock-tooltip">Links</span>
-      <div class="dock-icon">🌐</div>
+      <div class="dock-icon">
+        <!-- Compass -->
+        <svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="30" height="30" rx="15" fill="#3478F6"/>
+          <circle cx="15" cy="15" r="10" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+          <polygon points="15,6 17,14 15,13 13,14" fill="white"/>
+          <polygon points="15,24 13,16 15,17 17,16" fill="#FF4444" opacity="0.9"/>
+        </svg>
+      </div>
       <div class="dock-indicator"></div>
     </div>
+
+    <!-- Settings -->
     <div class="dock-item" data-app="settings" tabindex="0" role="button" aria-label="Settings">
       <span class="dock-tooltip">Settings</span>
-      <div class="dock-icon">⚙️</div>
+      <div class="dock-icon">
+        <!-- Gear -->
+        <svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="30" height="30" rx="7" fill="#8E8E93"/>
+          <circle cx="15" cy="15" r="3.5" fill="white"/>
+          <path d="M15 6.5 L16.5 9.5 L19.5 9 L21 11.5 L18.5 13.5 L18.5 16.5 L21 18.5 L19.5 21 L16.5 20.5 L15 23.5 L13.5 20.5 L10.5 21 L9 18.5 L11.5 16.5 L11.5 13.5 L9 11.5 L10.5 9 L13.5 9.5 Z" stroke="white" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+        </svg>
+      </div>
       <div class="dock-indicator"></div>
     </div>
+
   </div>
 
   <!-- ═══ CONTEXT MENU ═══ -->
