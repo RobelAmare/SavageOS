@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="./css/dock.css"/>
   <link rel="stylesheet" href="./css/window.css"/>
   <link rel="stylesheet" href="./css/apps.css"/>
+  <link rel="stylesheet" href="./css/spotlight.css"/>
   <script type="module" src="./js/main.js"></script>
 </head>
 <body>
@@ -175,6 +176,21 @@
           <rect width="30" height="30" rx="7" fill="#3478F6"/>
           <rect x="4" y="8" width="22" height="15" rx="2" fill="white" opacity="0.95"/>
           <polyline points="4,9 15,17 26,9" stroke="#3478F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="dock-indicator"></div>
+    </div>
+
+    <!-- Snake Game -->
+    <div class="dock-item" data-app="snake" tabindex="0" role="button" aria-label="Snake">
+      <span class="dock-tooltip">Snake</span>
+      <div class="dock-icon">
+        <svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="30" height="30" rx="7" fill="#1C1C28"/>
+          <path d="M6 20 Q6 10 12 10 Q18 10 18 16 Q18 22 24 22" stroke="#C4956A" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+          <circle cx="24" cy="22" r="2" fill="#C4956A"/>
+          <circle cx="23" cy="21.5" r="0.8" fill="#1C1C28"/>
+          <circle cx="10" cy="7" r="2.5" fill="#FF5F57"/>
         </svg>
       </div>
       <div class="dock-indicator"></div>

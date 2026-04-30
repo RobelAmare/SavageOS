@@ -90,6 +90,10 @@ export const finderApp = {
           <div class="finder-sidebar-item" data-filter="Web">🌐 Web Apps</div>
           <div class="finder-sidebar-item" data-filter="Tools">🔧 Tools</div>
         </div>
+        <div class="finder-sidebar-section">
+          <div class="finder-sidebar-label">Files</div>
+          <div class="finder-sidebar-item" data-action="resume">📎 Resume.pdf</div>
+        </div>
       </aside>
       <main class="finder-main" id="finder-main">
         <div class="finder-list-header"><span>Name</span><span>Language</span><span>Year</span></div>
@@ -179,6 +183,24 @@ export const finderApp = {
         });
       });
     });
+
+    // Resume sidebar item
+    const resumeItem = contentEl.querySelector('[data-action="resume"]');
+    if (resumeItem) {
+      resumeItem.addEventListener('click', () => {
+        contentEl.querySelectorAll('.finder-sidebar-item').forEach(i => i.classList.remove('active'));
+        resumeItem.classList.add('active');
+        main.innerHTML = `
+          <div class="finder-detail" style="text-align:center;padding-top:3rem;">
+            <div style="font-size:3rem;margin-bottom:1rem;">📎</div>
+            <h2 style="margin-bottom:0.5rem;">Resume.pdf</h2>
+            <p style="color:var(--text-secondary);font-size:0.85rem;margin-bottom:1.5rem;">Robel Amare — Software Developer & System Designer</p>
+            <a href="./assets/resume.pdf" download="Robel_Amare_Resume.pdf" class="finder-detail-cta" style="display:inline-block;">Download Resume ↓</a>
+            <p style="color:var(--text-tertiary);font-size:0.75rem;margin-top:1rem;font-style:italic;">If download doesn't start, the file may not be uploaded yet.</p>
+          </div>
+        `;
+      });
+    }
   },
 
   onClose() {},

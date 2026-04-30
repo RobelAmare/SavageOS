@@ -6,6 +6,7 @@ import { WindowManager } from './window-manager.js';
 import { initDock } from './dock.js';
 import { initMenuBar } from './menu-bar.js';
 import { initDesktop } from './desktop.js';
+import { initSpotlight } from './spotlight.js';
 import { finderApp } from './apps/finder.js';
 import { aboutApp } from './apps/about.js';
 import { terminalApp } from './apps/terminal.js';
@@ -13,6 +14,7 @@ import { mailApp } from './apps/mail.js';
 import { safariApp } from './apps/safari.js';
 import { settingsApp } from './apps/settings.js';
 import { welcomeApp } from './apps/welcome.js';
+import { snakeApp } from './apps/snake.js';
 
 /* ── App Registry ── */
 const apps = {
@@ -23,6 +25,7 @@ const apps = {
   safari:   safariApp,
   settings: settingsApp,
   welcome:  welcomeApp,
+  snake:    snakeApp,
 };
 
 /* ── Global State ── */
@@ -64,6 +67,9 @@ export const OS = {
     OS.windowManager.close(windowId);
   },
 };
+
+// Expose globally for terminal `open` command
+window.__SAVAGE_OS = OS;
 
 /* ── Boot Sequence ── */
 function boot() {
@@ -114,6 +120,7 @@ function initOS() {
   initDock(OS);
   initMenuBar(OS);
   initDesktop(OS);
+  initSpotlight(OS);
 
   // Restore saved wallpaper
   const savedWp = localStorage.getItem('savageos-wallpaper');
