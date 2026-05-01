@@ -23,21 +23,26 @@ export class WindowManager {
   create({ appId, title, width, height, minWidth, minHeight, content, onInit, onClose, fullscreen }) {
     const id = `win-${nextWindowId++}`;
 
-    // Center the window in the usable desktop area (below menu bar, above dock)
-    const MENU_BAR_H = 36;
-    const DOCK_H     = 84;
-    const cascade    = (this.windows.size % 8) * 24;
-    const vw = this.container.offsetWidth  || window.innerWidth;
-    const vh = window.innerHeight - MENU_BAR_H - DOCK_H;
-    const x  = Math.max(20, Math.round((vw - width)  / 2) + cascade);
-    const y  = Math.max(MENU_BAR_H + 8,
-                Math.round((vh - height) / 2) + MENU_BAR_H + cascade);
+    // Live measurements of the usable desktop area
+    const areaW = this.container.clientWidth  || window.innerWidth;
+    const areaH = this.container.clientHeight || (window.innerHeight - 32 - 84);
+
+    // Clamp window to fit inside the available area (20px padding each side)
+    const w = Math.min(width,  areaW - 40);
+    const h = Math.min(height, areaH - 40);
+
+    // Small cascade offset for stacked windows (resets every 6)
+    const cascade = (this.windows.size % 6) * 22;
+
+    // True center of available space + cascade nudge
+    const x = Math.max(10, Math.round((areaW - w) / 2) + cascade);
+    const y = Math.max(10, Math.round((areaH - h) / 2) + cascade);
 
     const el = document.createElement('div');
     el.className = 'window opening focused';
     el.id = id;
     el.dataset.appId = appId;
-    el.style.cssText = `left:${x}px;top:${y}px;width:${width}px;height:${height}px;z-index:${++topZ}`;
+    el.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:${++topZ}`;
 
     el.innerHTML = `
       <div class="window-titlebar" data-win="${id}">

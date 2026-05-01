@@ -184,3 +184,18 @@
 [data-theme="light"] .dock-separator {
   background: rgba(0, 0, 0, 0.12);
 }
+
+/* ── Responsive dock for smaller desktops ── */
+@media (max-width: 1280px) and (min-width: 769px) {
+  .dock { gap: 7px; padding: 8px 12px; border-radius: 16px; }
+  .dock-icon { width: 44px; height: 44px; border-radius: 11px; }
+  .dock-icon svg { width: 28px; height: 28px; }
+  .dock-separator { height: 28px; }
+}
+
+@media (max-width: 1024px) and (min-width: 769px) {
+  .dock { gap: 5px; padding: 6px 10px; }
+  .dock-icon { width: 40px; height: 40px; border-radius: 10px; }
+  .dock-icon svg { width: 24px; height: 24px; }
+  .dock-separator { height: 24px; }
+}

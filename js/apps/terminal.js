@@ -250,73 +250,80 @@ const FORTUNES_DEV = [
   'The merge conflict you\'ve been avoiding will resolve itself... just kidding.',
 ];
 
+/* ── Build the premium hire card ── */
+function buildHireCard() {
+  const vcard = 'BEGIN:VCARD\\nVERSION:3.0\\nN:Amare;Robel\\nFN:Robel Amare\\nTITLE:Software Developer\\nTEL:+251915699863\\nEMAIL:robelamare33@gmail.com\\nURL:https://github.com/RobelAmare\\nEND:VCARD';
+  return `<span class="success" style="font-size:1.05em">🔓 ROOT ACCESS GRANTED: CONFIDENTIAL DOSSIER</span>
+<style>
+.hc{margin:16px 0;background:#111117;border:1px solid rgba(255,255,255,0.08);border-radius:14px;font-family:var(--font-body);overflow:hidden}
+.hc-head{display:flex;align-items:center;gap:18px;padding:26px 26px 20px;border-bottom:1px solid rgba(255,255,255,0.06)}
+.hc-av{width:60px;height:60px;border-radius:50%;border:2px solid rgba(252,60,68,0.3);flex-shrink:0}
+.hc-name{font-size:1.45em;font-weight:800;font-family:var(--font-display);color:#fff;letter-spacing:-0.02em;line-height:1.15}
+.hc-role{font-size:0.82em;font-weight:600;color:rgba(252,120,120,0.85);margin-top:2px}
+.hc-meta{display:flex;gap:14px;font-size:0.68em;color:rgba(255,255,255,0.35);margin-top:6px;font-weight:500}
+.hc-dot{display:inline-block;width:6px;height:6px;background:#34d399;border-radius:50%;margin-right:4px;vertical-align:middle}
+.hc-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,0.04)}
+.hc-cell{display:flex;align-items:center;gap:12px;padding:16px 22px;background:#111117;text-decoration:none;transition:background 0.15s}
+.hc-cell:hover{background:rgba(252,60,68,0.05)}
+.hc-cell.full{grid-column:span 2}
+.hc-ic{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,0.04);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:rgba(255,255,255,0.45)}
+.hc-ic svg{width:16px;height:16px}
+.hc-lbl{font-size:0.6em;text-transform:uppercase;letter-spacing:0.12em;color:rgba(255,255,255,0.28);font-weight:700}
+.hc-val{font-size:0.85em;color:rgba(255,255,255,0.75);font-weight:500;margin-top:1px}
+.hc-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px;border-top:1px solid rgba(255,255,255,0.06)}
+.hc-quote{font-size:0.76em;color:rgba(255,255,255,0.32);font-style:italic;line-height:1.5;flex:1}
+.hc-dl{flex-shrink:0;padding:9px 20px;background:rgba(252,60,68,0.12);color:#fc3c44;border:1px solid rgba(252,60,68,0.22);border-radius:9px;font-size:0.8em;font-weight:700;cursor:pointer;font-family:var(--font-body);transition:all 0.15s}
+.hc-dl:hover{background:rgba(252,60,68,0.2);border-color:rgba(252,60,68,0.4);transform:translateY(-1px)}
+</style>
+<div class="hc">
+  <div class="hc-head">
+    <img src="/images/logo.png" alt="Robel Amare" class="hc-av"/>
+    <div>
+      <div class="hc-name">Robel Amare</div>
+      <div class="hc-role">Software Developer · System Architect</div>
+      <div class="hc-meta">
+        <span>📍 Addis Ababa</span>
+        <span><span class="hc-dot"></span>Available</span>
+        <span>🕒 GMT+3</span>
+      </div>
+    </div>
+  </div>
+  <div class="hc-grid">
+    <a href="mailto:robelamare33@gmail.com" class="hc-cell">
+      <div class="hc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg></div>
+      <div><div class="hc-lbl">Email</div><div class="hc-val">robelamare33@gmail.com</div></div>
+    </a>
+    <a href="tel:+251915699863" class="hc-cell">
+      <div class="hc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+      <div><div class="hc-lbl">Phone</div><div class="hc-val">+251 915 699 863</div></div>
+    </a>
+    <a href="https://github.com/RobelAmare" target="_blank" class="hc-cell">
+      <div class="hc-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg></div>
+      <div><div class="hc-lbl">GitHub</div><div class="hc-val">github.com/RobelAmare</div></div>
+    </a>
+    <a href="https://www.linkedin.com/in/robel-amare/" target="_blank" class="hc-cell">
+      <div class="hc-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+      <div><div class="hc-lbl">LinkedIn</div><div class="hc-val">linkedin.com/in/robel-amare</div></div>
+    </a>
+    <a href="https://t.me/SavageChiwawa" target="_blank" class="hc-cell full">
+      <div class="hc-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.96 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></div>
+      <div><div class="hc-lbl">Telegram</div><div class="hc-val">t.me/SavageChiwawa</div></div>
+    </a>
+  </div>
+  <div class="hc-foot">
+    <div class="hc-quote">"If you appreciate this level of polish and attention to detail, we should talk."</div>
+    <button class="hc-dl" onclick="(function(){var c=document.createElement('a');c.href='data:text/vcard;charset=utf-8,'+encodeURIComponent('${vcard}');c.download='Robel_Amare.vcf';c.click()})()">↓ Download vCard</button>
+  </div>
+</div>`;
+}
+
 /* ── Special multi-word command handlers ── */
 function handleSpecialCommand(fullCmd, appendOutput, history, root) {
   const lower = fullCmd.toLowerCase().trim();
 
   // sudo hire-robel → premium contact card
   if (lower === 'sudo hire-robel' || lower === 'sudo hire robel') {
-    appendOutput(`<span class="success" style="font-size:1.1em; text-shadow: 0 0 10px rgba(40,200,64,0.4);">
-🔓 ROOT ACCESS GRANTED: CONFIDENTIAL DOSSIER</span>
-
-<div style="margin:16px 0; padding:28px 32px; background:linear-gradient(145deg, rgba(30,24,36,0.85), rgba(18,14,22,0.95)); border:1px solid rgba(196,149,106,0.4); border-radius:16px; font-family:var(--font-body); box-shadow: 0 20px 50px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.1); position:relative; overflow:hidden;">
-  
-  <!-- Subtle background glow -->
-  <div style="position:absolute; top:-60px; right:-60px; width:150px; height:150px; background:var(--accent-primary); filter:blur(80px); opacity:0.15; pointer-events:none;"></div>
-
-  <!-- Header Section -->
-  <div style="display:flex; align-items:flex-start; gap:20px; margin-bottom:24px; border-bottom:1px solid rgba(196,149,106,0.15); padding-bottom:20px;">
-    <div style="position:relative;">
-      <img src="./assets/images/logo.png" style="width:72px; height:72px; border-radius:50%; border:2px solid var(--accent-primary); box-shadow:0 0 20px rgba(196,149,106,0.3);" alt="Robel Amare"/>
-      <div style="position:absolute; bottom:2px; right:2px; width:14px; height:14px; background:#28C840; border-radius:50%; border:2px solid #1a1a24; box-shadow:0 0 8px rgba(40,200,64,0.6);"></div>
-    </div>
-    <div style="flex:1;">
-      <div style="font-size:1.6em; font-weight:800; font-family:var(--font-display); background:linear-gradient(90deg, #F0EDE8, #C4956A); -webkit-background-clip:text; -webkit-text-fill-color:transparent; letter-spacing:-0.02em; line-height:1.2;">Robel Amare</div>
-      <div style="font-size:0.9em; font-weight:600; color:var(--accent-light); margin-top:2px;">Software Developer · System Architect</div>
-      <div style="font-size:0.75em; color:var(--text-tertiary); margin-top:6px; display:flex; gap:12px;">
-        <span>📍 Addis Ababa, Ethiopia</span>
-        <span>🕒 GMT+3</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Details Grid -->
-  <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px;">
-    <a href="mailto:robelamare33@gmail.com" style="display:flex; align-items:center; gap:12px; padding:12px 16px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-radius:10px; text-decoration:none; transition:all 0.2s;" onmouseover="this.style.background='rgba(196,149,106,0.1)';this.style.borderColor='rgba(196,149,106,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.03)';this.style.borderColor='rgba(255,255,255,0.06)'">
-      <div style="font-size:1.2em;">📧</div>
-      <div>
-        <div style="font-size:0.7em; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-tertiary); font-weight:700;">Email</div>
-        <div style="font-size:0.9em; color:var(--text-primary); font-weight:500;">robelamare33@gmail.com</div>
-      </div>
-    </a>
-    
-    <a href="tel:+251915699863" style="display:flex; align-items:center; gap:12px; padding:12px 16px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-radius:10px; text-decoration:none; transition:all 0.2s;" onmouseover="this.style.background='rgba(196,149,106,0.1)';this.style.borderColor='rgba(196,149,106,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.03)';this.style.borderColor='rgba(255,255,255,0.06)'">
-      <div style="font-size:1.2em;">📱</div>
-      <div>
-        <div style="font-size:0.7em; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-tertiary); font-weight:700;">Phone</div>
-        <div style="font-size:0.9em; color:var(--text-primary); font-weight:500;">+251 915 699 863</div>
-      </div>
-    </a>
-
-    <a href="https://github.com/RobelAmare" target="_blank" style="display:flex; align-items:center; gap:12px; padding:12px 16px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-radius:10px; text-decoration:none; transition:all 0.2s; grid-column:span 2;" onmouseover="this.style.background='rgba(196,149,106,0.1)';this.style.borderColor='rgba(196,149,106,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.03)';this.style.borderColor='rgba(255,255,255,0.06)'">
-      <div style="font-size:1.2em;">🐙</div>
-      <div>
-        <div style="font-size:0.7em; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-tertiary); font-weight:700;">GitHub</div>
-        <div style="font-size:0.9em; color:var(--text-primary); font-weight:500;">github.com/RobelAmare</div>
-      </div>
-    </a>
-  </div>
-
-  <!-- Note & Action -->
-  <div style="display:flex; align-items:center; justify-content:space-between; gap:24px; padding-top:20px; border-top:1px solid rgba(196,149,106,0.15);">
-    <div style="font-size:0.85em; color:var(--text-secondary); font-style:italic; line-height:1.5; flex:1;">
-      "Thank you for exploring SavageOS. If you appreciate this level of polish and attention to detail, we should talk."
-    </div>
-    <button onclick="(function(){var c=document.createElement('a');c.href='data:text/vcard;charset=utf-8,'+encodeURIComponent('BEGIN:VCARD\\nVERSION:3.0\\nN:Amare;Robel\\nFN:Robel Amare\\nTITLE:Software Developer\\nTEL:+251915699863\\nEMAIL:robelamare33@gmail.com\\nADR:;;Addis Ababa;;;Ethiopia\\nURL:https://github.com/RobelAmare\\nEND:VCARD');c.download='Robel_Amare.vcf';c.click();})()" style="flex-shrink:0; padding:12px 24px; background:var(--accent-primary); color:var(--bg-primary); border:none; border-radius:30px; font-size:0.9em; font-weight:700; cursor:pointer; font-family:var(--font-body); box-shadow:0 4px 15px rgba(196,149,106,0.4); transition:all 0.2s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(196,149,106,0.6)';" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 4px 15px rgba(196,149,106,0.4)';">
-      💾 Download vCard
-    </button>
-  </div>
-</div>`);
+    appendOutput(buildHireCard());
     return true;
   }
 

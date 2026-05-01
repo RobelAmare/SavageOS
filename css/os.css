@@ -341,6 +341,43 @@
   font-weight: 500;
 }
 
+/* ── Desktop scaling: 1024–1440px ── */
+@media (max-width: 1440px) and (min-width: 769px) {
+  .np-widget { width: 280px; }
+  .np-art    { height: 110px; }
+  .np-vinyl  { width: 80px; height: 80px; }
+  .np-title  { font-size: 0.92rem; }
+}
+
+@media (max-width: 1280px) and (min-width: 769px) {
+  .np-widget { width: 260px; top: 16px; left: 16px; }
+  .np-art    { height: 100px; }
+  .np-vinyl  { width: 72px; height: 72px; }
+  .np-vinyl-label { width: 26px; height: 26px; }
+  .np-vinyl-label-text { font-size: 0.48rem; }
+  .np-title  { font-size: 0.85rem; }
+  .np-artist { font-size: 0.65rem; }
+  .np-btn    { width: 28px; height: 28px; }
+  .np-btn--play { width: 34px; height: 34px; }
+  .desktop-icons { right: var(--space-3); gap: var(--space-2); }
+  .desktop-icon  { width: 76px; }
+}
+
+@media (max-width: 1024px) and (min-width: 769px) {
+  .np-widget { width: 240px; }
+  .np-art    { height: 90px; }
+  .np-vinyl  { width: 64px; height: 64px; }
+  .np-hero-content { padding: 24px 20px 20px; }
+}
+
+/* ── Height-based scaling for short screens ── */
+@media (max-height: 768px) and (min-width: 769px) {
+  .np-widget { top: 12px; left: 12px; }
+  .np-art    { height: 100px; }
+  .np-controls { padding: 8px 14px 10px; }
+  .np-btn-row  { margin: 2px 0 4px; }
+}
+
 @media (max-width: 768px) {
   .mobile-gate { display: flex; }
   .desktop, .menubar, .dock { display: none !important; }
