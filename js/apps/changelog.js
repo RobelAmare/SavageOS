@@ -30,52 +30,42 @@ export const changelogApp = {
   onInit(contentEl) {
     const listEl = contentEl.querySelector('#changelog-list');
 
-    fetch('https://api.github.com/repos/RobelAmare/SavageOS/commits')
-      .then(res => {
-        if (!res.ok) throw new Error('Network response was not ok');
-        return res.json();
-      })
-      .then(data => {
-        if (!Array.isArray(data) || data.length === 0) throw new Error('No commits found');
-        
-        // Reverse array to count up if we want older = Patch 1, but usually 
-        // we want latest at top. So if we show latest at top, Patch N is the latest.
-        // Let's count from bottom up.
-        const total = data.length;
-        
-        listEl.innerHTML = '';
-        
-        data.forEach((commitObj, i) => {
-          const patchNum = total - i;
-          const msg = commitObj.commit.message.split('\n')[0]; // First line only
-          const dateStr = new Date(commitObj.commit.author.date).toLocaleDateString('en-US', {
-            year: 'numeric', month: 'short', day: 'numeric'
-          });
-          
-          const item = document.createElement('div');
-          item.className = 'cl-item';
-          item.style.animationDelay = `${i * 0.08}s`; // staggered animation
-          
-          item.innerHTML = `
-            <div class="cl-patch-badge">Patch ${patchNum}</div>
-            <div class="cl-content">
-              <div class="cl-message">${msg}</div>
-              <div class="cl-date">${dateStr}</div>
-            </div>
-          `;
-          
-          listEl.appendChild(item);
-        });
-      })
-      .catch(err => {
-        listEl.innerHTML = `
-          <div class="cl-error">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            <p>Could not load updates.</p>
-          </div>
-        `;
-        console.error('Changelog fetch error:', err);
-      });
+    const updates = [
+      { date: 'May 1, 2026', msg: 'System Changelog App: Live GitHub commit history & Liquid Glass UI integration.' },
+      { date: 'May 1, 2026', msg: 'Context Menu Update: Toggle music widget action added, widget hidden by default.' },
+      { date: 'May 1, 2026', msg: 'UI Polish: Increased window control button sizes and hit-targets for better accessibility.' },
+      { date: 'May 1, 2026', msg: 'About App Redesign: Enhanced UI with categories, focus cards, and responsive scaling.' },
+      { date: 'May 1, 2026', msg: 'Music Widget: Apple Music-inspired Now Playing widget with interactive controls.' },
+      { date: 'May 1, 2026', msg: 'Safari Overhaul: Redesigned browser interface with category tabs and address pill.' },
+      { date: 'May 1, 2026', msg: 'System Architecture: Standardized absolute asset paths and wallpaper migration logic.' },
+      { date: 'May 1, 2026', msg: 'UI Framework: Enhanced UI components for redesigned About and Safari apps.' },
+      { date: 'May 1, 2026', msg: 'Mini-Games: Added Memory Match and 2048 games to the application ecosystem.' },
+      { date: 'Apr 30, 2026', msg: 'System Features: Implemented Spotlight search, Snake game, and expanded Terminal commands.' },
+      { date: 'Apr 30, 2026', msg: 'Aesthetic Overhaul: Custom Liquid Glass effects for dock/desktop and new Inter typography.' },
+      { date: 'Apr 30, 2026', msg: 'SavageOS Genesis: Initialized project structure, base styles, and core desktop UI.' }
+    ];
+
+    listEl.innerHTML = '';
+    const total = updates.length;
+
+    updates.forEach((update, i) => {
+      const patchNum = total - i;
+      
+      const item = document.createElement('div');
+      item.className = 'cl-item';
+      item.style.animationDelay = `${i * 0.08}s`; // staggered animation
+      
+      item.innerHTML = `
+        <div class="cl-meta">
+          <span class="cl-version">Update ${patchNum}</span>
+          <span class="cl-dot">•</span>
+          <span class="cl-date">${update.date}</span>
+        </div>
+        <div class="cl-message">${update.msg}</div>
+      `;
+      
+      listEl.appendChild(item);
+    });
   },
 
   onClose() {},
