@@ -106,8 +106,8 @@
 }
 
 .window-btn {
-  width: 14px;
-  height: 14px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   border: none;
   cursor: pointer;
@@ -116,7 +116,7 @@
   transition: filter var(--duration-fast), transform var(--duration-fast);
 }
 
-.window-btn:hover { transform: scale(1.12); }
+.window-btn:hover { transform: scale(1.15); }
 
 .window-btn::after {
   content: '';
@@ -125,8 +125,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 8px;
-  line-height: 14px;
+  font-size: 10px;
+  line-height: 18px;
   text-align: center;
   opacity: 0;
   transition: opacity var(--duration-fast);
@@ -135,13 +135,13 @@
 .window-controls:hover .window-btn::after { opacity: 1; }
 
 .window-btn-close { background: var(--btn-close); }
-.window-btn-close::after { content: '✕'; color: rgba(0,0,0,0.6); font-size: 7px; font-weight: 700; }
+.window-btn-close::after { content: '✕'; color: rgba(0,0,0,0.6); font-size: 9px; font-weight: 700; }
 
 .window-btn-minimize { background: var(--btn-minimize); }
-.window-btn-minimize::after { content: '−'; color: rgba(0,0,0,0.6); font-size: 10px; font-weight: 700; line-height: 12px; }
+.window-btn-minimize::after { content: '−'; color: rgba(0,0,0,0.6); font-size: 12px; font-weight: 700; line-height: 16px; }
 
 .window-btn-maximize { background: var(--btn-maximize); }
-.window-btn-maximize::after { content: '+'; color: rgba(0,0,0,0.6); font-size: 9px; font-weight: 700; }
+.window-btn-maximize::after { content: '+'; color: rgba(0,0,0,0.6); font-size: 11px; font-weight: 700; }
 
 /* Unfocused window: gray traffic lights */
 .window:not(.focused) .window-btn {
