@@ -1,54 +1,81 @@
 /* ============================================
-   ABOUT — Profile display (System Preferences style)
+   ABOUT — Premium profile card
    ============================================ */
 
 export const aboutApp = {
   getWindowConfig() {
-    return { title: 'About — Robel Amare', width: 420, height: 520, minWidth: 360, minHeight: 400 };
+    return { title: 'About — Robel Amare', width: 480, height: 580, minWidth: 400, minHeight: 480 };
   },
 
   render() {
-    return `<div class="about-app">
-      <img src="./assets/images/logo.png" alt="Robel Amare" class="about-app-logo"/>
-      <h2 class="about-app-name">Robel Amare</h2>
-      <div class="about-app-role">Software Developer · System Designer</div>
+    const skills = [
+      ['Python','TypeScript','JavaScript','C++'],
+      ['React','Next.js','TensorFlow','Flask'],
+      ['Docker','Git','Linux','CI/CD'],
+    ];
+    const socials = [
+      { icon: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>`, label: 'GitHub', url: 'https://github.com/RobelAmare' },
+      { icon: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>`, label: 'LinkedIn', url: 'https://www.linkedin.com/in/robel-amare/' },
+      { icon: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.96 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>`, label: 'Telegram', url: 'https://t.me/SavageChiwawa' },
+      { icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>`, label: 'Email', url: 'mailto:robelamare33@gmail.com' },
+    ];
 
-      <div class="about-app-quote">
-        "The goal is to turn data into information, and information into insight."
+    return `<div class="about-v2">
+      <!-- Hero Banner -->
+      <div class="about-hero">
+        <div class="about-hero-glow"></div>
+        <img src="./assets/images/logo.png" alt="Robel Amare" class="about-avatar"/>
+        <div class="about-identity">
+          <h1 class="about-name">Robel Amare</h1>
+          <div class="about-role">Software Developer · System Designer</div>
+          <div class="about-location">📍 Addis Ababa, Ethiopia</div>
+        </div>
       </div>
 
-      <div class="about-app-info">
-        <div class="about-app-row">
-          <span class="about-app-row-label">Location</span>
-          <span class="about-app-row-value">📍 Addis Ababa, Ethiopia</span>
+      <!-- Body -->
+      <div class="about-body">
+        <!-- Quote -->
+        <div class="about-quote">
+          <div class="about-quote-mark">"</div>
+          <p>The goal is to turn data into information, and information into insight.</p>
         </div>
-        <div class="about-app-row">
-          <span class="about-app-row-label">Focus</span>
-          <span class="about-app-row-value">Deep Learning · Computer Vision</span>
+
+        <!-- Skills -->
+        <div class="about-section-label">Stack</div>
+        <div class="about-chips">
+          ${skills.flat().map(s => `<span class="about-chip">${s}</span>`).join('')}
         </div>
-        <div class="about-app-row">
-          <span class="about-app-row-label">Exploring</span>
-          <span class="about-app-row-value">GANs · LLMs · Neural Architecture Search</span>
+
+        <!-- Focus -->
+        <div class="about-section-label">Focus Areas</div>
+        <div class="about-focus-grid">
+          <div class="about-focus-card">
+            <div class="about-focus-icon">🧠</div>
+            <div class="about-focus-text">Deep Learning &amp; Computer Vision</div>
+          </div>
+          <div class="about-focus-card">
+            <div class="about-focus-icon">🌐</div>
+            <div class="about-focus-text">Full-Stack Web Engineering</div>
+          </div>
+          <div class="about-focus-card">
+            <div class="about-focus-icon">🤖</div>
+            <div class="about-focus-text">GANs · LLMs · Neural Architecture</div>
+          </div>
+          <div class="about-focus-card">
+            <div class="about-focus-icon">⚙️</div>
+            <div class="about-focus-text">System Design &amp; DevOps</div>
+          </div>
         </div>
-        <div class="about-app-row">
-          <span class="about-app-row-label">Languages</span>
-          <span class="about-app-row-value">Python · TypeScript · JavaScript</span>
-        </div>
-        <div class="about-app-row">
-          <span class="about-app-row-label">Frameworks</span>
-          <span class="about-app-row-value">React · Next.js · Flask · TensorFlow</span>
-        </div>
-        <div class="about-app-row">
-          <span class="about-app-row-label">Tools</span>
-          <span class="about-app-row-value">Docker · Git · CI/CD · Linux</span>
-        </div>
-        <div class="about-app-row">
-          <span class="about-app-row-label">Email</span>
-          <span class="about-app-row-value"><a href="mailto:robelamare33@gmail.com" style="color:var(--accent-primary)">robelamare33@gmail.com</a></span>
-        </div>
-        <div class="about-app-row">
-          <span class="about-app-row-label">Phone</span>
-          <span class="about-app-row-value"><a href="tel:+251915699863" style="color:var(--accent-primary)">+251 915 699 863</a></span>
+
+        <!-- Socials -->
+        <div class="about-section-label">Connect</div>
+        <div class="about-socials">
+          ${socials.map(s => `
+            <a class="about-social-btn" href="${s.url}" target="_blank" rel="noopener" title="${s.label}">
+              ${s.icon}
+              <span>${s.label}</span>
+            </a>
+          `).join('')}
         </div>
       </div>
     </div>`;

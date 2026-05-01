@@ -530,11 +530,74 @@
   border: 2px solid transparent;
   cursor: pointer;
   overflow: hidden;
+  position: relative;          /* anchor the loader overlay */
   transition: border-color var(--duration-fast);
 }
 
 .wallpaper-option.active { border-color: var(--accent-primary); }
 .wallpaper-option:hover { border-color: var(--border-visible); }
+
+/* ── Wallpaper loading progress ring ── */
+.wallpaper-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: rgba(10, 10, 18, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border-radius: inherit;
+  pointer-events: none;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+  z-index: 2;
+}
+
+/* Progress ring SVG */
+.wallpaper-progress-ring {
+  transform: rotate(-90deg);   /* start at 12 o'clock */
+  overflow: visible;
+}
+
+.wallpaper-ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 2.8;
+}
+
+.wallpaper-ring-fill {
+  fill: none;
+  stroke: var(--accent-primary, #C4956A);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-dasharray: 87.96;      /* 2π × 14 ≈ 87.96 */
+  stroke-dashoffset: 87.96;     /* starts empty */
+  transition: stroke-dashoffset 0.25s ease;
+}
+
+/* Percentage label (video only) */
+.wallpaper-loader-pct {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--accent-primary, #C4956A);
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+/* Done state — fade out */
+.wallpaper-loader--done {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Error state — show red ring */
+.wallpaper-loader--error .wallpaper-ring-fill {
+  stroke: #ff5f57;
+  stroke-dashoffset: 0;
+}
 
 /* ══════ WELCOME ══════ */
 .welcome-app {
@@ -973,4 +1036,346 @@
   font-size: 1.5rem;
   font-weight: 800;
   color: #F59E0B;
+}
+
+/* ══════ ABOUT V2 ══════ */
+.about-v2 {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  font-family: var(--font-body);
+}
+
+.about-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 32px 24px;
+  background: linear-gradient(180deg, rgba(196,149,106,0.08) 0%, transparent 100%);
+  border-bottom: 1px solid var(--glass-border);
+  overflow: hidden;
+}
+
+.about-hero-glow {
+  position: absolute;
+  top: -40px;
+  left: 20px;
+  width: 120px;
+  height: 120px;
+  background: var(--accent-primary);
+  filter: blur(60px);
+  opacity: 0.15;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.about-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 2px solid rgba(196,149,106,0.3);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  position: relative;
+  z-index: 1;
+}
+
+.about-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.about-name {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.about-role {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+}
+
+.about-location {
+  font-size: 0.85rem;
+  color: var(--text-tertiary);
+  margin-top: 2px;
+}
+
+.about-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.about-quote {
+  position: relative;
+  padding: 16px 20px 16px 24px;
+  background: rgba(255,255,255,0.02);
+  border-left: 3px solid var(--accent-primary);
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.about-quote-mark {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-family: serif;
+  font-size: 3rem;
+  line-height: 1;
+  color: rgba(196,149,106,0.15);
+  pointer-events: none;
+}
+
+.about-section-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-tertiary);
+  margin-bottom: -16px;
+}
+
+.about-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.about-chip {
+  padding: 6px 12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.about-chip:hover {
+  background: rgba(196,149,106,0.1);
+  border-color: rgba(196,149,106,0.3);
+  color: var(--accent-primary);
+}
+
+.about-focus-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.about-focus-card {
+  padding: 14px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 0.2s;
+}
+
+.about-focus-card:hover {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.1);
+  transform: translateY(-2px);
+}
+
+.about-focus-icon {
+  font-size: 1.4rem;
+}
+
+.about-focus-text {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.about-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.about-social-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.about-social-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.about-social-btn:hover {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--bg-primary);
+  transform: translateY(-2px);
+}
+
+
+/* ══════ SAFARI V2 ══════ */
+.safari-v2 {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--bg-secondary);
+  font-family: var(--font-body);
+}
+
+.safari-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.safari-nav-btns {
+  display: flex;
+  gap: 12px;
+  color: var(--text-secondary);
+}
+
+.safari-nav-btns svg {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.safari-nav-btns svg:hover {
+  color: var(--text-primary);
+}
+
+.safari-address-bar {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(0,0,0,0.15);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 6px;
+  padding: 6px 16px;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+}
+
+[data-theme="light"] .safari-address-bar {
+  background: rgba(255,255,255,0.6);
+  border-color: rgba(0,0,0,0.1);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.safari-address-bar svg {
+  width: 12px;
+  height: 12px;
+  color: var(--text-tertiary);
+}
+
+.safari-content {
+  flex: 1;
+  padding: 32px 48px;
+  overflow-y: auto;
+}
+
+.safari-start-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.safari-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.safari-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.safari-card:hover {
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+
+.safari-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.safari-card-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.safari-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.safari-card-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.safari-card-desc {
+  font-size: 0.8rem;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

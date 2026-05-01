@@ -256,27 +256,66 @@ function handleSpecialCommand(fullCmd, appendOutput, history, root) {
 
   // sudo hire-robel → premium contact card
   if (lower === 'sudo hire-robel' || lower === 'sudo hire robel') {
-    appendOutput(`<span class="success" style="font-size:1.1em;">
-🔓 ACCESS GRANTED</span>
+    appendOutput(`<span class="success" style="font-size:1.1em; text-shadow: 0 0 10px rgba(40,200,64,0.4);">
+🔓 ROOT ACCESS GRANTED: CONFIDENTIAL DOSSIER</span>
 
-<div style="margin:12px 0;padding:16px 20px;background:linear-gradient(135deg,rgba(196,149,106,0.15),rgba(196,149,106,0.05));border:1px solid rgba(196,149,106,0.3);border-radius:12px;font-family:var(--font-body);">
-  <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
-    <img src="./assets/images/logo.png" style="width:48px;height:48px;border-radius:50%;border:2px solid var(--accent-primary);" alt="Logo"/>
-    <div>
-      <div style="font-size:1.05em;font-weight:700;color:var(--text-primary);">Robel Amare</div>
-      <div style="font-size:0.8em;color:var(--accent-primary);">Software Developer · System Designer</div>
+<div style="margin:16px 0; padding:28px 32px; background:linear-gradient(145deg, rgba(30,24,36,0.85), rgba(18,14,22,0.95)); border:1px solid rgba(196,149,106,0.4); border-radius:16px; font-family:var(--font-body); box-shadow: 0 20px 50px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.1); position:relative; overflow:hidden;">
+  
+  <!-- Subtle background glow -->
+  <div style="position:absolute; top:-60px; right:-60px; width:150px; height:150px; background:var(--accent-primary); filter:blur(80px); opacity:0.15; pointer-events:none;"></div>
+
+  <!-- Header Section -->
+  <div style="display:flex; align-items:flex-start; gap:20px; margin-bottom:24px; border-bottom:1px solid rgba(196,149,106,0.15); padding-bottom:20px;">
+    <div style="position:relative;">
+      <img src="./assets/images/logo.png" style="width:72px; height:72px; border-radius:50%; border:2px solid var(--accent-primary); box-shadow:0 0 20px rgba(196,149,106,0.3);" alt="Robel Amare"/>
+      <div style="position:absolute; bottom:2px; right:2px; width:14px; height:14px; background:#28C840; border-radius:50%; border:2px solid #1a1a24; box-shadow:0 0 8px rgba(40,200,64,0.6);"></div>
+    </div>
+    <div style="flex:1;">
+      <div style="font-size:1.6em; font-weight:800; font-family:var(--font-display); background:linear-gradient(90deg, #F0EDE8, #C4956A); -webkit-background-clip:text; -webkit-text-fill-color:transparent; letter-spacing:-0.02em; line-height:1.2;">Robel Amare</div>
+      <div style="font-size:0.9em; font-weight:600; color:var(--accent-light); margin-top:2px;">Software Developer · System Architect</div>
+      <div style="font-size:0.75em; color:var(--text-tertiary); margin-top:6px; display:flex; gap:12px;">
+        <span>📍 Addis Ababa, Ethiopia</span>
+        <span>🕒 GMT+3</span>
+      </div>
     </div>
   </div>
-  <div style="font-size:0.82em;line-height:1.8;color:var(--text-secondary);">
-    📧  <a href="mailto:robelamare33@gmail.com" style="color:var(--accent-primary)">robelamare33@gmail.com</a><br/>
-    📱  <a href="tel:+251915699863" style="color:var(--accent-primary)">+251 915 699 863</a><br/>
-    📍  Addis Ababa, Ethiopia<br/>
-    🐙  <a href="https://github.com/RobelAmare" target="_blank" style="color:var(--accent-primary)">github.com/RobelAmare</a>
+
+  <!-- Details Grid -->
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px;">
+    <a href="mailto:robelamare33@gmail.com" style="display:flex; align-items:center; gap:12px; padding:12px 16px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-radius:10px; text-decoration:none; transition:all 0.2s;" onmouseover="this.style.background='rgba(196,149,106,0.1)';this.style.borderColor='rgba(196,149,106,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.03)';this.style.borderColor='rgba(255,255,255,0.06)'">
+      <div style="font-size:1.2em;">📧</div>
+      <div>
+        <div style="font-size:0.7em; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-tertiary); font-weight:700;">Email</div>
+        <div style="font-size:0.9em; color:var(--text-primary); font-weight:500;">robelamare33@gmail.com</div>
+      </div>
+    </a>
+    
+    <a href="tel:+251915699863" style="display:flex; align-items:center; gap:12px; padding:12px 16px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-radius:10px; text-decoration:none; transition:all 0.2s;" onmouseover="this.style.background='rgba(196,149,106,0.1)';this.style.borderColor='rgba(196,149,106,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.03)';this.style.borderColor='rgba(255,255,255,0.06)'">
+      <div style="font-size:1.2em;">📱</div>
+      <div>
+        <div style="font-size:0.7em; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-tertiary); font-weight:700;">Phone</div>
+        <div style="font-size:0.9em; color:var(--text-primary); font-weight:500;">+251 915 699 863</div>
+      </div>
+    </a>
+
+    <a href="https://github.com/RobelAmare" target="_blank" style="display:flex; align-items:center; gap:12px; padding:12px 16px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-radius:10px; text-decoration:none; transition:all 0.2s; grid-column:span 2;" onmouseover="this.style.background='rgba(196,149,106,0.1)';this.style.borderColor='rgba(196,149,106,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.03)';this.style.borderColor='rgba(255,255,255,0.06)'">
+      <div style="font-size:1.2em;">🐙</div>
+      <div>
+        <div style="font-size:0.7em; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-tertiary); font-weight:700;">GitHub</div>
+        <div style="font-size:0.9em; color:var(--text-primary); font-weight:500;">github.com/RobelAmare</div>
+      </div>
+    </a>
   </div>
-  <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(196,149,106,0.2);font-size:0.78em;color:var(--text-tertiary);font-style:italic;">
-    "Thank you for exploring SavageOS. If you've made it this far, you're exactly the kind of person I'd love to work with."
+
+  <!-- Note & Action -->
+  <div style="display:flex; align-items:center; justify-content:space-between; gap:24px; padding-top:20px; border-top:1px solid rgba(196,149,106,0.15);">
+    <div style="font-size:0.85em; color:var(--text-secondary); font-style:italic; line-height:1.5; flex:1;">
+      "Thank you for exploring SavageOS. If you appreciate this level of polish and attention to detail, we should talk."
+    </div>
+    <button onclick="(function(){var c=document.createElement('a');c.href='data:text/vcard;charset=utf-8,'+encodeURIComponent('BEGIN:VCARD\\nVERSION:3.0\\nN:Amare;Robel\\nFN:Robel Amare\\nTITLE:Software Developer\\nTEL:+251915699863\\nEMAIL:robelamare33@gmail.com\\nADR:;;Addis Ababa;;;Ethiopia\\nURL:https://github.com/RobelAmare\\nEND:VCARD');c.download='Robel_Amare.vcf';c.click();})()" style="flex-shrink:0; padding:12px 24px; background:var(--accent-primary); color:var(--bg-primary); border:none; border-radius:30px; font-size:0.9em; font-weight:700; cursor:pointer; font-family:var(--font-body); box-shadow:0 4px 15px rgba(196,149,106,0.4); transition:all 0.2s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(196,149,106,0.6)';" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 4px 15px rgba(196,149,106,0.4)';">
+      💾 Download vCard
+    </button>
   </div>
-  <button onclick="(function(){var c=document.createElement('a');c.href='data:text/vcard;charset=utf-8,'+encodeURIComponent('BEGIN:VCARD\\nVERSION:3.0\\nN:Amare;Robel\\nFN:Robel Amare\\nTITLE:Software Developer\\nTEL:+251915699863\\nEMAIL:robelamare33@gmail.com\\nADR:;;Addis Ababa;;;Ethiopia\\nURL:https://github.com/RobelAmare\\nEND:VCARD');c.download='Robel_Amare.vcf';c.click();})()" style="margin-top:10px;padding:6px 16px;background:var(--accent-primary);color:var(--bg-primary);border:none;border-radius:8px;font-size:0.8em;font-weight:600;cursor:pointer;">💾 Download Contact Card</button>
 </div>`);
     return true;
   }
