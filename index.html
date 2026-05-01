@@ -65,7 +65,56 @@
   <div class="desktop" id="desktop">
     <div class="desktop-wallpaper" id="desktop-wallpaper"></div>
     <div class="desktop-content" id="desktop-content">
+
+      <!-- ── Now Playing Widget ── -->
+      <div class="np-widget" id="np-widget" aria-label="Now Playing" role="status">
+        <!-- Art header: blurred cover + spinning vinyl -->
+        <div class="np-art">
+          <div class="np-vinyl-wrap">
+            <div class="np-vinyl">
+              <div class="np-vinyl-label">
+                <span class="np-vinyl-label-text">RA</span>
+              </div>
+            </div>
+          </div>
+          <div class="np-art-info">
+            <div class="np-meta">Now Playing</div>
+            <div class="np-title">Deep Focus</div>
+            <div class="np-artist">Flow State · Robel Amare</div>
+          </div>
+        </div>
+        <!-- Controls bar: EQ + buttons + progress -->
+        <div class="np-controls">
+          <div class="np-eq" aria-hidden="true">
+            <span class="np-bar"></span>
+            <span class="np-bar"></span>
+            <span class="np-bar"></span>
+            <span class="np-bar"></span>
+            <span class="np-bar"></span>
+          </div>
+          <div class="np-btn-row">
+            <button class="np-btn" id="np-prev" aria-label="Previous">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M4 4h2v12H4zm3.5 6 8-6v12z"/></svg>
+            </button>
+            <button class="np-btn np-btn--play" id="np-play" aria-label="Play/Pause">
+              <svg class="np-icon-pause" viewBox="0 0 20 20" fill="currentColor"><path d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg>
+              <svg class="np-icon-play" viewBox="0 0 20 20" fill="currentColor" style="display:none"><path d="M5 3.5l12 6.5-12 6.5z"/></svg>
+            </button>
+            <button class="np-btn" id="np-next" aria-label="Next">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M14 4h2v12h-2zM4.5 4l8 6-8 6z"/></svg>
+            </button>
+          </div>
+          <div class="np-progress-wrap">
+            <div class="np-progress-bar"><div class="np-progress-fill" id="np-fill"></div></div>
+            <div class="np-times"><span id="np-time-cur">1:47</span><span>4:22</span></div>
+          </div>
+        </div>
+
+      </div>
+
+
       <!-- Desktop icons -->
+
       <div class="desktop-icons" id="desktop-icons">
 
         <!-- Projects / Finder -->

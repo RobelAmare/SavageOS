@@ -17,6 +17,7 @@ import { welcomeApp } from './apps/welcome.js';
 import { snakeApp } from './apps/snake.js';
 import { memoryApp } from './apps/memory.js';
 import { game2048App } from './apps/game2048.js';
+import { initWidget } from './widget.js';
 
 /* ── App Registry ── */
 const apps = {
@@ -126,6 +127,7 @@ function initOS() {
   initMenuBar(OS);
   initDesktop(OS);
   initSpotlight(OS);
+  initWidget();
 
   // Restore saved wallpaper (normalize any legacy ./assets/... paths)
   let savedWp = localStorage.getItem('savageos-wallpaper');

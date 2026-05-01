@@ -13,12 +13,23 @@
 .desktop-wallpaper {
   position: absolute;
   inset: 0;
-  background-image: url('/surreal-cherry-3840x2160-26233.jpg');
+  /* Instant-load gradient — user's saved wallpaper overlays this via JS */
+  background: linear-gradient(
+    160deg,
+    #020810 0%,
+    #050f20 18%,
+    #071828 35%,
+    #04121e 50%,
+    #071e2e 65%,
+    #040d18 82%,
+    #020810 100%
+  );
   background-size: cover;
   background-position: center;
   z-index: 0;
   transition: background-image 0.4s ease;
 }
+
 
 /* Dark overlay so text/UI stays readable over any wallpaper */
 .desktop-wallpaper::after {
@@ -577,3 +588,285 @@
 .aom-close-btn:active {
   transform: translateY(0);
 }
+
+/* ══════════════════════════════════════════
+   NOW PLAYING — Apple Music Style Widget
+══════════════════════════════════════════ */
+
+@keyframes vinyl-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes np-eq-bounce {
+  0%, 100% { transform: scaleY(0.2); opacity: 0.5; }
+  50%       { transform: scaleY(1);   opacity: 1; }
+}
+
+@keyframes np-progress-crawl {
+  from { width: 38%; }
+  to   { width: 42%; }
+}
+
+@keyframes np-fade-up {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)   scale(1); }
+}
+
+/* ── Card ── */
+.np-widget {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  width: 310px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(255,255,255,0.10);
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.55),
+    0 2px  0   rgba(255,255,255,0.06) inset;
+  animation: np-fade-up 0.7s cubic-bezier(0.22,1,0.36,1) both;
+  animation-delay: 0.9s;
+  pointer-events: none;
+  user-select: none;
+  z-index: 10;
+}
+
+/* ── Blurred album-art header ── */
+.np-art {
+  position: relative;
+  height: 130px;
+  background:
+    linear-gradient(160deg, #1a0a08 0%, #3d1008 30%, #200e05 55%, #0e0606 80%, #180a06 100%);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* Ambient blobs that simulate a blurred album cover */
+.np-art::before {
+  content: '';
+  position: absolute;
+  width: 180px; height: 180px;
+  top: -40px; left: -30px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(252,60,68,0.55) 0%, transparent 70%);
+  filter: blur(24px);
+}
+.np-art::after {
+  content: '';
+  position: absolute;
+  width: 140px; height: 140px;
+  bottom: -30px; right: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,160,50,0.40) 0%, transparent 70%);
+  filter: blur(20px);
+}
+
+/* Vinyl disc — sits center-right of the art area */
+.np-vinyl-wrap {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+.np-vinyl {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  /* Realistic vinyl grooves via repeating-radial-gradient */
+  background:
+    radial-gradient(circle at 50% 50%, #2a2a2a 0 12%, transparent 12% 13%,
+      #1a1a1a 13% 26%, transparent 26% 27%,
+      #1a1a1a 27% 40%, transparent 40% 41%,
+      #1a1a1a 41% 54%, transparent 54% 55%,
+      #111 55% 100%);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.08),
+    0 8px 30px rgba(0,0,0,0.8),
+    inset 0 0 20px rgba(0,0,0,0.5);
+  animation: vinyl-spin 4s linear infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.np-vinyl-label {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fc3c44 0%, #e8271e 50%, #c01818 100%);
+  box-shadow:
+    0 0 0 2px rgba(255,255,255,0.15),
+    0 2px 8px rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.np-vinyl-label-text {
+  font-size: 0.55rem;
+  font-weight: 800;
+  color: rgba(255,255,255,0.9);
+  letter-spacing: 0.04em;
+}
+
+/* Track info overlay on art */
+.np-art-info {
+  position: absolute;
+  left: 18px;
+  bottom: 14px;
+  z-index: 2;
+}
+
+.np-meta {
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(252,60,68,0.9);
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.np-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.5);
+}
+
+.np-artist {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.5);
+  margin-top: 2px;
+}
+
+/* ── Controls bar (glass) ── */
+.np-controls {
+  background: rgba(16,10,10,0.78);
+  backdrop-filter: blur(30px) saturate(200%);
+  -webkit-backdrop-filter: blur(30px) saturate(200%);
+  padding: 12px 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* EQ bars */
+.np-eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+}
+
+.np-bar {
+  display: block;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(to top, #fc3c44, #ff7070);
+  border-radius: 2px;
+  transform-origin: bottom;
+  animation: np-eq-bounce 0.8s ease-in-out infinite;
+}
+.np-bar:nth-child(1) { animation-duration: 0.65s; animation-delay: 0s;    height: 55%; }
+.np-bar:nth-child(2) { animation-duration: 0.50s; animation-delay: 0.08s; height: 100%; }
+.np-bar:nth-child(3) { animation-duration: 0.85s; animation-delay: 0.22s; height: 75%; }
+.np-bar:nth-child(4) { animation-duration: 0.58s; animation-delay: 0.05s; height: 45%; }
+.np-bar:nth-child(5) { animation-duration: 0.72s; animation-delay: 0.16s; height: 65%; }
+
+/* Progress */
+.np-progress-wrap { display: flex; flex-direction: column; gap: 5px; }
+
+.np-progress-bar {
+  height: 3px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.np-progress-fill {
+  height: 100%;
+  width: 38%;
+  background: linear-gradient(90deg, #fc3c44, #ff7070);
+  border-radius: 3px;
+  animation: np-progress-crawl 25s linear infinite alternate;
+}
+
+.np-times {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.58rem;
+  color: rgba(255,255,255,0.28);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Playback buttons ── */
+.np-btn-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 4px 0 6px;
+}
+
+.np-btn {
+  pointer-events: auto;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.65);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, transform 0.12s, border-color 0.15s;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.np-btn svg { width: 14px; height: 14px; display: block; }
+
+.np-btn:hover {
+  background: rgba(252,60,68,0.20);
+  border-color: rgba(252,60,68,0.35);
+  color: #fc3c44;
+  transform: scale(1.1);
+}
+
+.np-btn:active { transform: scale(0.92); }
+
+/* Play/pause button — slightly larger, always red-tinted */
+.np-btn--play {
+  width: 40px;
+  height: 40px;
+  background: rgba(252,60,68,0.16);
+  border-color: rgba(252,60,68,0.28);
+  color: #fc3c44;
+}
+.np-btn--play svg { width: 16px; height: 16px; }
+.np-btn--play:hover { background: rgba(252,60,68,0.30); }
+
+/* ── Paused state ── */
+.np-widget.np-paused .np-vinyl       { animation-play-state: paused; }
+.np-widget.np-paused .np-bar         { animation-play-state: paused; opacity: 0.25; }
+.np-widget.np-paused .np-progress-fill { animation-play-state: paused; }
+
+/* ── Track title swap animation ── */
+@keyframes np-swap {
+  0%   { opacity: 1; transform: translateY(0); }
+  35%  { opacity: 0; transform: translateY(-7px); }
+  65%  { opacity: 0; transform: translateY(7px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.np-title.np-changing  { animation: np-swap 0.42s cubic-bezier(0.4,0,0.2,1) forwards; }
+.np-artist.np-changing { animation: np-swap 0.42s cubic-bezier(0.4,0,0.2,1) 0.04s forwards; }
