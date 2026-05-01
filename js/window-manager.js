@@ -20,7 +20,7 @@ export class WindowManager {
   }
 
   /* ── Create Window ── */
-  create({ appId, title, width, height, minWidth, minHeight, content, onInit, onClose }) {
+  create({ appId, title, width, height, minWidth, minHeight, content, onInit, onClose, fullscreen }) {
     const id = `win-${nextWindowId++}`;
 
     // Center the window in the usable desktop area (below menu bar, above dock)
@@ -66,7 +66,11 @@ export class WindowManager {
     this.focus(id);
 
     // Remove opening animation class
-    setTimeout(() => el.classList.remove('opening'), 300);
+    setTimeout(() => {
+      el.classList.remove('opening');
+      // Auto-maximize if requested (e.g. Safari)
+      if (fullscreen) this.toggleMaximize(id);
+    }, 300);
 
     // Bind title bar events
     const titlebar = el.querySelector('.window-titlebar');

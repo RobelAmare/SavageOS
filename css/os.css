@@ -13,7 +13,7 @@
 .desktop-wallpaper {
   position: absolute;
   inset: 0;
-  background-image: url('./assets/surreal-cherry-3840x2160-26233.jpg');
+  background-image: url('/surreal-cherry-3840x2160-26233.jpg');
   background-size: cover;
   background-position: center;
   z-index: 0;
@@ -371,4 +371,209 @@
   height: 1px;
   background: var(--glass-border);
   margin: var(--space-1) 0;
+}
+
+/* ══════ ABOUT OS MODAL (aom) ══════ */
+
+/* Backdrop */
+#about-os-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  z-index: 1499;
+  transition: background 0.28s ease, backdrop-filter 0.28s ease;
+}
+
+#about-os-backdrop.aom-backdrop--open {
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* Modal card */
+#about-os-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  /* translate ONLY — no margin, no inset quirks */
+  transform: translate(-50%, -50%) scale(0.92);
+  opacity: 0;
+  width: min(420px, calc(100vw - 48px));
+  background: var(--glass-bg-solid);
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  overflow: hidden;
+  z-index: 1500;
+  box-shadow:
+    0 32px 80px rgba(0, 0, 0, 0.55),
+    0 0 0 0.5px rgba(255, 255, 255, 0.06) inset;
+  transition: transform 0.28s cubic-bezier(0.34, 1.4, 0.64, 1),
+              opacity   0.22s ease;
+}
+
+#about-os-modal.aom--open {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+/* ── Header band ── */
+.aom-header {
+  padding: 2.25rem 2rem 1.5rem;
+  text-align: center;
+  background: linear-gradient(
+    160deg,
+    rgba(196, 149, 106, 0.12) 0%,
+    rgba(196, 149, 106, 0.04) 60%,
+    transparent 100%
+  );
+  border-bottom: 1px solid var(--glass-border);
+  position: relative;
+}
+
+/* Subtle top accent line */
+.aom-header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent-primary),
+    transparent
+  );
+  opacity: 0.7;
+}
+
+/* Logo + spinning ring */
+.aom-logo-wrap {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 1rem;
+}
+
+.aom-logo {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: block;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 0 0 3px rgba(196, 149, 106, 0.25),
+              0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.aom-logo-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--bg-primary), var(--bg-primary)) padding-box,
+    conic-gradient(from 0deg, var(--accent-primary), transparent 60%, var(--accent-primary)) border-box;
+  animation: aomRingSpin 4s linear infinite;
+}
+
+@keyframes aomRingSpin {
+  to { transform: rotate(360deg); }
+}
+
+.aom-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0 0 0.3rem;
+  letter-spacing: -0.01em;
+}
+
+.aom-version {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* ── Body ── */
+.aom-body {
+  padding: 1.5rem 2rem;
+  max-height: 240px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-subtle) transparent;
+}
+
+.aom-body::-webkit-scrollbar { width: 4px; }
+.aom-body::-webkit-scrollbar-track { background: transparent; }
+.aom-body::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 2px;
+}
+
+.aom-body p {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  margin: 0 0 0.9rem;
+}
+
+.aom-body p:last-child { margin-bottom: 0; }
+
+.aom-body strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.aom-body em {
+  color: var(--accent-primary);
+  font-style: normal;
+  font-weight: 500;
+}
+
+.aom-epilogue {
+  font-style: italic !important;
+  color: var(--text-tertiary) !important;
+  font-size: 0.78rem !important;
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* ── Footer ── */
+.aom-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2rem 1.5rem;
+  border-top: 1px solid var(--glass-border);
+}
+
+.aom-close-btn {
+  padding: 0.45rem 1.8rem;
+  background: var(--accent-primary);
+  color: var(--bg-primary);
+  border: none;
+  border-radius: 20px;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.aom-close-btn:hover {
+  background: var(--accent-light, #d4a574);
+  transform: translateY(-1px);
+}
+
+.aom-close-btn:active {
+  transform: translateY(0);
 }

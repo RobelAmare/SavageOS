@@ -429,32 +429,141 @@
 .mail-send:hover { background: var(--accent-light); transform: translateY(-1px); }
 .mail-send:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 
-/* ══════ SAFARI ══════ */
-.safari-app { padding: var(--space-6); height: 100%; overflow-y: auto; }
+/* ══════ SAFARI — Dev Resource Hub ══════ */
 
-.safari-link-card {
+/* ── Outer shell ── */
+.saf-browser {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #0f0f1a;
+  font-family: var(--font-body);
+  overflow: hidden;
+}
+
+[data-theme="light"] .saf-browser { background: #f0f0f8; }
+
+/* ── Chrome: deep indigo glass ── */
+.saf-chrome {
+  flex-shrink: 0;
+  background: linear-gradient(180deg, rgba(22,22,40,0.96) 0%, rgba(18,18,32,0.92) 100%);
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  border-bottom: 1px solid rgba(120,80,255,0.18);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.04);
+}
+
+[data-theme="light"] .saf-chrome {
+  background: linear-gradient(180deg, rgba(245,244,255,0.97) 0%, rgba(238,236,255,0.93) 100%);
+  border-bottom-color: rgba(100,60,255,0.15);
+}
+
+.saf-chrome-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: var(--space-4);
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  margin-bottom: var(--space-3);
+  gap: 10px;
+  padding: 10px 14px 8px;
+}
+
+/* Nav buttons */
+.saf-nav-btns { display: flex; gap: 2px; }
+
+.saf-nav-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: none;
+  border-radius: 6px;
+  color: var(--text-tertiary);
+  cursor: default;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s;
+}
+
+.saf-nav-btn svg { width: 14px; height: 14px; }
+.saf-nav-btn:not([disabled]):hover { background: rgba(255,255,255,0.08); color: var(--text-primary); }
+
+/* Address pill */
+.saf-address-pill {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  background: rgba(0,0,0,0.18);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 8px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.01em;
+  padding: 0 12px;
+  backdrop-filter: blur(8px);
+}
+
+[data-theme="light"] .saf-address-pill {
+  background: rgba(255,255,255,0.6);
+  border-color: rgba(0,0,0,0.1);
+}
+
+.saf-lock { width: 10px; height: 10px; color: var(--text-tertiary); flex-shrink: 0; }
+
+.saf-chrome-actions { color: var(--text-tertiary); }
+.saf-chrome-actions svg { width: 16px; height: 16px; }
+
+/* ── Category tabs ── */
+.saf-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 0 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.saf-tabs::-webkit-scrollbar { display: none; }
+
+.saf-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: none;
+  background: none;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.45);
+  border-radius: 8px 8px 0 0;
   cursor: pointer;
-  transition: all var(--duration-fast);
+  white-space: nowrap;
+  transition: color 0.15s, background 0.15s;
+  border-bottom: 2px solid transparent;
+  position: relative;
+  bottom: -1px;
+  letter-spacing: 0.01em;
 }
 
-.safari-link-card:hover {
-  border-color: var(--border-visible);
-  transform: translateY(-1px);
+.saf-tab-icon { width: 14px; height: 14px; flex-shrink: 0; }
+.saf-tab-icon svg { width: 14px; height: 14px; display: block; }
+
+[data-theme="light"] .saf-tab { color: rgba(30,20,80,0.45); }
+
+.saf-tab:hover {
+  color: rgba(255,255,255,0.75);
+  background: rgba(255,255,255,0.06);
 }
 
-.safari-link-info { display: flex; align-items: center; gap: var(--space-3); }
-.safari-link-icon { font-size: 1.5rem; }
-.safari-link-name { font-weight: 600; font-size: var(--text-small); color: var(--text-primary); }
-.safari-link-url { font-size: var(--text-xxs); color: var(--text-tertiary); }
-.safari-link-arrow { color: var(--text-tertiary); font-size: var(--text-body); }
+[data-theme="light"] .saf-tab:hover { color: rgba(30,20,80,0.75); }
+
+.saf-tab--active {
+  color: #fff;
+  background: rgba(255,255,255,0.07);
+  border-bottom-color: var(--cat-accent, #a78bfa);
+  font-weight: 600;
+}
+
+[data-theme="light"] .saf-tab--active { color: #1a103c; }
 
 /* ══════ SETTINGS ══════ */
 .settings-app { padding: var(--space-6); height: 100%; overflow-y: auto; }
@@ -1240,142 +1349,161 @@
 }
 
 
-/* ══════ SAFARI V2 ══════ */
-.safari-v2 {
-  display: flex;
-  flex-direction: column;
+/* ── Safari body & pages ── */
+.saf-body {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.saf-page {
+  display: none;
   height: 100%;
-  background: var(--bg-secondary);
-  font-family: var(--font-body);
-}
-
-.safari-header {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 12px 16px;
-  background: var(--bg-elevated);
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.safari-nav-btns {
-  display: flex;
-  gap: 12px;
-  color: var(--text-secondary);
-}
-
-.safari-nav-btns svg {
-  width: 18px;
-  height: 18px;
-  cursor: pointer;
-  transition: color 0.2s;
-}
-
-.safari-nav-btns svg:hover {
-  color: var(--text-primary);
-}
-
-.safari-address-bar {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: rgba(0,0,0,0.15);
-  border: 1px solid rgba(255,255,255,0.05);
-  border-radius: 6px;
-  padding: 6px 16px;
-  font-size: 0.85rem;
-  color: var(--text-primary);
-  box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
-}
-
-[data-theme="light"] .safari-address-bar {
-  background: rgba(255,255,255,0.6);
-  border-color: rgba(0,0,0,0.1);
-  box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
-}
-
-.safari-address-bar svg {
-  width: 12px;
-  height: 12px;
-  color: var(--text-tertiary);
-}
-
-.safari-content {
-  flex: 1;
-  padding: 32px 48px;
   overflow-y: auto;
+  padding: 28px 28px 40px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-subtle) transparent;
 }
 
-.safari-start-title {
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 24px;
-  text-align: center;
-}
+.saf-page::-webkit-scrollbar { width: 5px; }
+.saf-page::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 3px; }
 
-.safari-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 16px;
-  max-width: 800px;
-  margin: 0 auto;
-}
+.saf-page--active { display: block; }
 
-.safari-card {
+/* ── Section header ── */
+.saf-cat-section { --cat-accent: #a78bfa; }
+
+.saf-section-header {
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 16px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.06);
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+/* SVG icon circle */
+.saf-section-icon {
+  width: 42px;
+  height: 42px;
   border-radius: 12px;
-  text-decoration: none;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.safari-card:hover {
-  background: rgba(255,255,255,0.06);
-  border-color: rgba(255,255,255,0.15);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
-}
-
-.safari-card-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
+  border: 1px solid;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+.saf-section-icon svg { width: 20px; height: 20px; }
+
+.saf-section-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+  /* color set inline from category accent */
 }
 
-.safari-card-icon svg {
-  width: 24px;
-  height: 24px;
+.saf-section-blurb {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.45;
 }
 
-.safari-card-info {
+[data-theme="light"] .saf-section-blurb { color: rgba(30,20,80,0.5); }
+
+/* ── Cards grid ── */
+.saf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+/* ── Card ── */
+.saf-card {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  overflow: hidden;
+  gap: 7px;
+  padding: 14px 14px 12px;
+  background: rgba(255,255,255,0.035);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background 0.18s, transform 0.18s, box-shadow 0.18s;
+  position: relative;
 }
 
-.safari-card-name {
-  font-size: 0.95rem;
+.saf-card:hover {
+  background: rgba(255,255,255,0.065);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.28);
+}
+
+[data-theme="light"] .saf-card {
+  background: rgba(255,255,255,0.75);
+  border-color: rgba(0,0,0,0.07);
+}
+
+[data-theme="light"] .saf-card:hover {
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.10);
+}
+
+/* Card name */
+.saf-card-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+}
+
+[data-theme="light"] .saf-card-name { color: #1a103c; }
+
+/* Card description */
+.saf-card-desc {
+  font-size: 0.775rem;
+  color: rgba(255,255,255,0.62);
+  line-height: 1.6;
+  flex: 1;
+}
+
+[data-theme="light"] .saf-card-desc { color: rgba(30,20,80,0.62); }
+
+/* Card footer */
+.saf-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.saf-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+
+.saf-tag {
+  font-size: 0.62rem;
   font-weight: 600;
-  color: var(--text-primary);
+  letter-spacing: 0.03em;
+  color: rgba(255,255,255,0.38);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 2px 8px;
 }
 
-.safari-card-desc {
-  font-size: 0.8rem;
-  color: var(--text-tertiary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+[data-theme="light"] .saf-tag {
+  color: rgba(30,20,80,0.45);
+  background: rgba(0,0,0,0.04);
+  border-color: rgba(0,0,0,0.08);
 }
+
+.saf-arrow {
+  font-size: 1rem;
+  color: var(--cat-accent);
+  opacity: 0;
+  transition: opacity 0.15s, transform 0.15s;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.saf-card:hover .saf-arrow { opacity: 1; transform: translate(2px, -2px); }

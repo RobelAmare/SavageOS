@@ -56,6 +56,7 @@ export const OS = {
       content: app.render(),
       onInit: app.onInit,
       onClose: app.onClose,
+      fullscreen: config.fullscreen || false,
     });
     // Mark dock item active
     const dockItem = document.querySelector(`.dock-item[data-app="${appId}"]`);

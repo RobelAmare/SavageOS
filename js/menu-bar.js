@@ -31,41 +31,65 @@ export function initMenuBar(OS) {
 
 /* ── About SavageOS Modal ── */
 function showAboutOS() {
-  // Remove existing
+  // Toggle off if already open
   const existing = document.getElementById('about-os-modal');
-  if (existing) { existing.remove(); return; }
+  if (existing) { existing.remove(); document.getElementById('about-os-backdrop')?.remove(); return; }
 
+  /* ── Backdrop ── */
+  const backdrop = document.createElement('div');
+  backdrop.id = 'about-os-backdrop';
+  document.body.appendChild(backdrop);
+
+  /* ── Modal ── */
   const modal = document.createElement('div');
   modal.id = 'about-os-modal';
-  modal.style.cssText = `
-    position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
-    width:380px;background:var(--glass-bg-solid);backdrop-filter:blur(24px);
-    border:1px solid var(--glass-border);border-radius:var(--radius-lg);
-    padding:2.5rem 2rem;text-align:center;z-index:1500;
-    box-shadow:var(--window-shadow-active);
-    animation:windowOpen 0.3s var(--ease-out) forwards;
-  `;
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.setAttribute('aria-label', 'About SavageOS');
   modal.innerHTML = `
-    <img src="./assets/images/logo.png" style="width:56px;height:56px;border-radius:50%;margin:0 auto 1rem;display:block;" alt="SavageOS"/>
-    <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;margin-bottom:0.25rem;color:var(--text-primary);">SavageOS</h3>
-    <p style="font-size:0.75rem;color:var(--accent-primary);font-weight:600;margin-bottom:1.25rem;">Version 1.0 · Built by Robel Amare</p>
-    <div style="text-align:left;font-size:0.8rem;color:var(--text-secondary);line-height:1.7;border-top:1px solid var(--border-subtle);padding-top:1rem;">
-      <p style="margin-bottom:0.75rem;">The name <strong style="color:var(--text-primary);">SavageOS</strong> comes from my gamertag — <em style="color:var(--accent-primary);">SavageChiwawa</em>. A name earned in countless late-night sessions, clutch plays, and victories that felt like they defied the odds.</p>
-      <p style="margin-bottom:0.75rem;">There was a time when gaming was everything — hours melting away in worlds that felt more real than the one outside. The thrill of exploration, the weight of every decision, the quiet satisfaction of mastering something impossibly hard.</p>
-      <p style="margin-bottom:0.75rem;">These days, classes and projects have taken that time. The controller gathers dust, but the spirit hasn't faded. I still think about finishing <strong style="color:var(--text-primary);">Elden Ring</strong> — that final boss still waits. And <strong style="color:var(--text-primary);">Blood of the Dawnwalker</strong> is calling.</p>
-      <p style="color:var(--text-tertiary);font-style:italic;">One day. The Savage returns.</p>
+    <div class="aom-header">
+      <div class="aom-logo-wrap">
+        <img src="/images/logo.png" class="aom-logo" alt="SavageOS logo"/>
+        <div class="aom-logo-ring"></div>
+      </div>
+      <h2 class="aom-title">SavageOS</h2>
+      <p class="aom-version">Version 1.0 &nbsp;·&nbsp; Built by Robel Amare</p>
     </div>
-    <button id="about-os-close" style="margin-top:1.25rem;padding:0.4rem 1.5rem;background:var(--accent-primary);color:var(--bg-primary);border:none;border-radius:var(--radius-sm);font-weight:600;font-size:0.8rem;cursor:pointer;">Close</button>
+    <div class="aom-body">
+      <p>The name <strong>SavageOS</strong> comes from my gamertag —
+         <em>SavageChiwawa</em>. A name earned in countless late-night sessions,
+         clutch plays, and victories that felt like they defied the odds.</p>
+      <p>There was a time when gaming was everything — hours melting away in
+         worlds that felt more real than the one outside. The thrill of
+         exploration, the weight of every decision, the quiet satisfaction of
+         mastering something impossibly hard.</p>
+      <p>These days, classes and projects have taken that time. The controller
+         gathers dust, but the spirit hasn't faded. I still think about finishing
+         <strong>Elden Ring</strong> — that final boss still waits. And
+         <strong>Blood of the Dawnwalker</strong> is calling.</p>
+      <p class="aom-epilogue">One day. The Savage returns.</p>
+    </div>
+    <div class="aom-footer">
+      <button id="about-os-close" class="aom-close-btn">Close</button>
+    </div>
   `;
   document.body.appendChild(modal);
 
-  // Backdrop
-  const backdrop = document.createElement('div');
-  backdrop.id = 'about-os-backdrop';
-  backdrop.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:1499;';
-  document.body.appendChild(backdrop);
+  // Animate in (next frame so CSS transition fires)
+  requestAnimationFrame(() => modal.classList.add('aom--open'));
 
-  const close = () => { modal.remove(); backdrop.remove(); };
+  const close = () => {
+    modal.classList.remove('aom--open');
+    backdrop.classList.remove('aom-backdrop--open');
+    setTimeout(() => { modal.remove(); backdrop.remove(); }, 280);
+  };
+
   document.getElementById('about-os-close').addEventListener('click', close);
   backdrop.addEventListener('click', close);
+  document.addEventListener('keydown', function onKey(e) {
+    if (e.key === 'Escape') { close(); document.removeEventListener('keydown', onKey); }
+  });
+
+  // Animate backdrop in
+  requestAnimationFrame(() => backdrop.classList.add('aom-backdrop--open'));
 }
