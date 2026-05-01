@@ -143,6 +143,14 @@
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.70);
 }
 
+/* ── Changelog Icon (Bottom Right) ── */
+.desktop-icon.changelog-icon {
+  position: absolute;
+  bottom: var(--space-4);
+  right: var(--space-4);
+  margin: 0;
+}
+
 /* ── Menu Bar ── */
 .menubar {
   position: fixed;

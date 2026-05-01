@@ -17,6 +17,7 @@ import { welcomeApp } from './apps/welcome.js';
 import { snakeApp } from './apps/snake.js';
 import { memoryApp } from './apps/memory.js';
 import { game2048App } from './apps/game2048.js';
+import { changelogApp } from './apps/changelog.js';
 import { initWidget } from './widget.js';
 
 /* ── App Registry ── */
@@ -31,6 +32,7 @@ const apps = {
   snake:    snakeApp,
   memory:   memoryApp,
   game2048: game2048App,
+  changelog: changelogApp,
 };
 
 /* ── Global State ── */
