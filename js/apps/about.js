@@ -24,7 +24,7 @@ export const aboutApp = {
       <!-- Hero Banner -->
       <div class="about-hero">
         <div class="about-hero-glow"></div>
-        <img src="./assets/images/logo.png" alt="Robel Amare" class="about-avatar"/>
+        <img src="/images/logo.png" alt="Robel Amare" class="about-avatar"/>
         <div class="about-identity">
           <h1 class="about-name">Robel Amare</h1>
           <div class="about-role">Software Developer · System Designer</div>

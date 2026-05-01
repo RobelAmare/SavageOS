@@ -2,21 +2,34 @@
    SETTINGS — Theme, wallpaper, preferences
    ============================================ */
 
+// All paths are root-absolute (/...) so they resolve correctly on Vercel
+// after Vite copies the assets/ folder to the build root (publicDir:'assets').
 const wallpapers = [
-  { id: 'surreal-cherry', label: 'Surreal Cherry', src: './assets/surreal-cherry-3840x2160-26233.jpg', type: 'image' },
-  { id: 'star-wars',      label: 'Star Wars',      src: './assets/star-wars-the-3840x2160-26292.jpg',  type: 'image' },
-  { id: 'dandelion',      label: 'Dandelion',       src: './assets/dandelion-flower-3840x2160-26268.jpg', type: 'image' },
+  { id: 'surreal-cherry', label: 'Surreal Cherry', src: '/surreal-cherry-3840x2160-26233.jpg', type: 'image' },
+  { id: 'star-wars',      label: 'Star Wars',      src: '/star-wars-the-3840x2160-26292.jpg',  type: 'image' },
+  { id: 'dandelion',      label: 'Dandelion',       src: '/dandelion-flower-3840x2160-26268.jpg', type: 'image' },
 ];
 
 const liveWallpapers = [
   {
     id: 'hf-live',
     label: 'HF Live',
-    src: './assets/videos/hf_20260331_074327_a4d6275d-82d9-4c83-bfbe-f1fb2213c17c.mp4',
+    src: '/videos/hf_20260331_074327_a4d6275d-82d9-4c83-bfbe-f1fb2213c17c.mp4',
     poster: null,
     type: 'video',
   },
 ];
+
+/* ── One-time localStorage path migration ──────────────────────────────────
+   Converts old './assets/...' paths saved by earlier versions to the new
+   root-absolute '/...' format so returning visitors' wallpapers still load. */
+(function migrateWallpaperPaths() {
+  const key = 'savageos-wallpaper';
+  const saved = localStorage.getItem(key);
+  if (saved && saved.startsWith('./assets/')) {
+    localStorage.setItem(key, saved.replace('./assets', ''));
+  }
+})();
 
 /* ── Video wallpaper helpers ── */
 function getOrCreateVideoEl() {

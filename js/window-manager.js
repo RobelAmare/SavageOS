@@ -22,9 +22,16 @@ export class WindowManager {
   /* ── Create Window ── */
   create({ appId, title, width, height, minWidth, minHeight, content, onInit, onClose }) {
     const id = `win-${nextWindowId++}`;
-    const offset = (this.windows.size % 8) * 30;
-    const x = 80 + offset;
-    const y = 60 + offset;
+
+    // Center the window in the usable desktop area (below menu bar, above dock)
+    const MENU_BAR_H = 36;
+    const DOCK_H     = 84;
+    const cascade    = (this.windows.size % 8) * 24;
+    const vw = this.container.offsetWidth  || window.innerWidth;
+    const vh = window.innerHeight - MENU_BAR_H - DOCK_H;
+    const x  = Math.max(20, Math.round((vw - width)  / 2) + cascade);
+    const y  = Math.max(MENU_BAR_H + 8,
+                Math.round((vh - height) / 2) + MENU_BAR_H + cascade);
 
     const el = document.createElement('div');
     el.className = 'window opening focused';

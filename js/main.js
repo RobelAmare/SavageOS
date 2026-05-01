@@ -126,8 +126,12 @@ function initOS() {
   initDesktop(OS);
   initSpotlight(OS);
 
-  // Restore saved wallpaper
-  const savedWp = localStorage.getItem('savageos-wallpaper');
+  // Restore saved wallpaper (normalize any legacy ./assets/... paths)
+  let savedWp = localStorage.getItem('savageos-wallpaper');
+  if (savedWp && savedWp.startsWith('./assets/')) {
+    savedWp = savedWp.replace('./assets', '');
+    localStorage.setItem('savageos-wallpaper', savedWp);
+  }
   if (savedWp) {
     const el = document.getElementById('desktop-wallpaper');
     if (el) {
