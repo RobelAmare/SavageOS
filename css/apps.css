@@ -907,6 +907,10 @@
 }
 .memory-restart:hover { background: rgba(196,149,106,0.25); }
 
+.memory-overlay .memory-restart {
+  margin: 8px 0 0 0;
+}
+
 .memory-grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);

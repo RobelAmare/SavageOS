@@ -656,7 +656,7 @@
   top: 24px;
   left: 24px;
   width: 310px;
-  display: flex;
+  display: none;
   flex-direction: column;
   gap: 0;
   overflow: hidden;
