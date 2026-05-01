@@ -68,6 +68,11 @@ export class WindowManager {
 
     const win = { id, appId, title, x, y, width, height, minWidth, minHeight, el, isMaximized: false, isMinimized: false, onClose, prevBounds: null };
     this.windows.set(id, win);
+    
+    // Add indicator to dock
+    const dockItem = document.querySelector(`.dock-item[data-app="${appId}"]`);
+    if (dockItem) dockItem.classList.add('active');
+
     this.focus(id);
 
     // Remove opening animation class
@@ -132,6 +137,16 @@ export class WindowManager {
     if (win.onClose) win.onClose();
     win.el.remove();
     this.windows.delete(id);
+
+    // Remove indicator if no more windows of this app exist
+    let stillOpen = false;
+    for (const [, w] of this.windows) {
+      if (w.appId === win.appId) stillOpen = true;
+    }
+    if (!stillOpen) {
+      const dockItem = document.querySelector(`.dock-item[data-app="${win.appId}"]`);
+      if (dockItem) dockItem.classList.remove('active');
+    }
     // Update menu bar to show next focused window or Finder
     if (this.windows.size > 0) {
       const last = [...this.windows.values()].pop();

@@ -65,6 +65,12 @@ export function initDesktop(OS) {
       } else if (action === 'toggle-theme') {
         const current = document.documentElement.getAttribute('data-theme');
         document.documentElement.setAttribute('data-theme', current === 'light' ? '' : 'light');
+      } else if (action === 'toggle-widget') {
+        const widget = document.getElementById('np-widget');
+        if (widget) {
+          const isHidden = window.getComputedStyle(widget).display === 'none';
+          widget.style.display = isHidden ? 'flex' : 'none';
+        }
       }
     });
   });
